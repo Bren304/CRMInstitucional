@@ -27,8 +27,14 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'apellido',
         'email',
         'password',
+        'cedula',
+        'telefono',
+        'direccion',
+        'fkrol',
+        'fkest',
     ];
 
     /**
@@ -63,5 +69,21 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    protected function rol()
+    {
+        return $this->belongsTo(Rol::class, 'fkrol', 'idrol');
+    }
+
+    protected function estado()
+    {
+        return $this->belongsTo(Estado::class, 'fkest', 'idestado');
+    }
+
+    protected function carreras(){
+        return $this->belongsToMany(Carrera::class, 'usuario_carrera', 'fkusu', 'fkcar')
+                    ->withPivot('fecha_inicio', 'fecha_fin')
+                    ->withTimestamps();
     }
 }

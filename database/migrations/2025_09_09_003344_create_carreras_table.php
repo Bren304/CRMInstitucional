@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('carreras', function (Blueprint $table) {
             $table->id('idcar');
-            $table->string('nombre');
-            $table->string('descripcion')->nullable();
+            $table->string('nomcar');
+            $table->string('descripcioncar')->nullable();
             $table->string('sines');
             $table->integer('duracion');
             $table->foreignId('fkfacu')

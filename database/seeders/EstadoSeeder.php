@@ -11,14 +11,50 @@ class EstadoSeeder extends Seeder
     {
         DB::table('estados')->insert([
             [
-                'nombre' => 'Activo',
-                'descripcion' => 'Registro activo',
+                'nomest' => 'Activo',
+                'descripcionest' => 'Registro activo',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'nombre' => 'Inactivo',
-                'descripcion' => 'Registro inactivo',
+                'nomest' => 'Inactivo',
+                'descripcionest' => 'Registro inactivo',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nomest' => 'Aspirante',
+                'descripcion' => 'Quiere estudiar en la institucion',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nombre' => 'Matriculado',
+                'descripcion' => 'Ha comenzado su vida academica',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nombre' => 'Estudiante',
+                'descripcion' => 'Estudia y es beneficiario de los servicios institucionales',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nombre' => 'Egresado',
+                'descripcion' => 'Ha terminado sus estudios en la institucion',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nomest' => 'Graduado',
+                'descripcionest' => 'Ha recibido su titulo en la institucion',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nomest' => 'Retirado',
+                'descripcionest' => 'Se ha retirado de la institucion',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

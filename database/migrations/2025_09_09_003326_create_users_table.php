@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('password')->nullable();
             $table->rememberToken();
             $table->foreignId('current_team_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
@@ -24,13 +24,13 @@ return new class extends Migration
 
             // Campos CRM
             $table->string('cedula')->nullable();
-            $table->string('apellido')->nullable();
+            $table->string('apellido');
             $table->string('telefono')->nullable();
             $table->string('direccion')->nullable();
 
-            // 🔹 Relaciones
+            // Relaciones
             $table->foreignId('fkrol')
-                ->default(1) // Rol por defecto: Usuario
+                ->default(2) // Rol por defecto: Usuario
                 ->references('idrol')
                 ->on('roles')
                 ->onDelete('cascade');

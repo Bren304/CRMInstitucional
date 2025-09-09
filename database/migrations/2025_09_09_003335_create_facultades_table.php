@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('facultades', function (Blueprint $table) {
             $table->id('idfacu');
-            $table->string('nombre');
-            $table->string('descripcion')->nullable();
+            $table->string('nomfacu');
+            $table->string('descripcionfacu')->nullable();
             $table->foreignId('fkest')
                 ->references('idest')
                 ->on('estados')->onDelete('cascade');
