@@ -24,6 +24,8 @@ return new class extends Migration
                 $table->date('fecha_preregistro')->useCurrent();
                 $table->string('campana_marketing')->default('2026-1');
                 $table->timestamps();
+                $table->boolean('confirmado')->default(false);
+                $table->string('token_confirmacion')->nullable();
             });
         }
 
