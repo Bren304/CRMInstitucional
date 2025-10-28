@@ -5,3 +5,9 @@
 [x-cloak] {
     display: none;
 }
+@layer base {
+    body {
+        background-color: #111827; /* Gris oscuro */
+        color: #f9fafb; /* Texto claro */
+    }
+}

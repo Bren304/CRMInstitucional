@@ -17,10 +17,10 @@
         <!-- Styles -->
         @livewireStyles
     </head>
-    <body class="font-sans antialiased">
+    <body class="font-sans antialiased bg-gray-900 text-gray-100">
         <x-banner />
 
-        <div class="min-h-screen bg-gray-100">
+         <div class="min-h-screen bg-gray-900">
             @livewire('navigation-menu')
 
             <!-- Page Heading -->

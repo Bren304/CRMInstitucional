@@ -5,20 +5,28 @@ use App\Http\Controllers\MassEmailController;
 use App\Http\Controllers\FacultadController;
 use App\Http\Controllers\CarreraController;
 use App\Http\Controllers\PreregistroController;
+use App\Http\Controllers\Admin\PreregistroController as AdminPreregistroController;
 
-Route::get('/preregistros/create', [PreregistroController::class, 'create'])->name('preregistros.create');
-Route::post('/preregistros', [PreregistroController::class, 'store'])->name('preregistros.store');
+Route::resource('preregistros', PreregistroController::class)->only([
+    'create', 'store'
+]);
 
 Route::get('/mass-email', [MassEmailController::class, 'index'])->name('mass_email.index');
 Route::post('/mass-email', [MassEmailController::class, 'store'])->name('mass_email.store');
 
-Route::get('/', function () {
-    return view('welcome');
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/preregistros', [AdminPreregistroController::class, 'index'])->name('preregistros.index');
+    Route::post('/preregistros/enviar', [AdminPreregistroController::class, 'enviarCorreos'])->name('preregistros.enviar');
 });
+
+Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
 
 Route::resource('facultades', FacultadController::class);
 Route::resource('carreras', CarreraController::class);
-Route::resource('preregistros', PreregistroController::class);
+
+Route::get('/', function () {
+    return view('welcome');
+});
 
 Route::middleware([
     'auth:sanctum',

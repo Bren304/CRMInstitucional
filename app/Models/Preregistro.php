@@ -24,6 +24,8 @@ class Preregistro extends Model
         'programa_interes',
         'fecha_preregistro',
         'campana_marketing',
+        'token_confirmacion',
+        'confirmado',
     ];
 
     /**
