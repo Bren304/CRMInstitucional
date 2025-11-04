@@ -1,0 +1,246 @@
+/**
+ * ============================================
+ * ESTILOS PARA FORMULARIO DE PRERREGISTRO
+ * ============================================
+ * 
+ * Archivo: public/css/preregistro.css
+ * Autor: [Tu nombre/equipo]
+ * Fecha: 31/10/2025
+ * Proyecto: CRM Institucional
+ * 
+ * DESCRIPCIÓN:
+ * Este archivo contiene estilos personalizados para el formulario de prerregistro,
+ * incluyendo efectos de iluminación neón en los bordes de la página.
+ * 
+ * CÓMO USAR ESTE ARCHIVO:
+ * 1. Este archivo debe estar en: public/css/preregistro.css
+ * 2. Se vincula en las vistas Blade usando: <link rel="stylesheet" href="{{ asset('css/preregistro.css') }}">
+ * 3. NO requiere compilación con Vite/Webpack
+ * 4. Los cambios se reflejan inmediatamente al recargar la página
+ * 
+ * PERSONALIZACIÓN:
+ * - Cambiar colores neón: Modifica los valores rgba(R, G, B, A)
+ *   Ejemplos: rgba(0, 255, 255, 0.5) = cyan, rgba(255, 0, 255, 0.5) = magenta
+ * - Ajustar intensidad del brillo: Modifica el valor de opacity (0.0 a 1.0)
+ * - Ajustar difuminado: Cambia el valor de blur() en píxeles (ej: blur(40px))
+ * - Extender la iluminación: Aumenta el porcentaje en "transparent X%"
+ * 
+ * NOTAS PARA DESARROLLADORES:
+ * - Este CSS usa pseudo-elementos ::before y ::after del body para los efectos
+ * - Los efectos tienen z-index: 0 para estar detrás del contenido
+ * - Se usa position: fixed para que cubra toda la ventana
+ * - pointer-events: none permite hacer clic a través de los efectos
+ */
+
+/* ========================================
+   EFECTO DE ILUMINACIÓN NEÓN EN BORDES
+   ======================================== */
+
+/**
+ * Configuración base para los efectos de iluminación.
+ * Se aplican tanto a ::before como ::after del body.
+ */
+body::before,
+body::after {
+    content: '';                    /* Necesario para que los pseudo-elementos se muestren */
+    position: fixed;                /* Fijo a la ventana, no se mueve con scroll */
+    pointer-events: none;           /* Permite hacer clic a través del efecto */
+    z-index: 0;                     /* Detrás del contenido principal */
+    opacity: 0.7;                   /* Intensidad general del efecto (0.0 = invisible, 1.0 = opaco) */
+}
+
+/**
+ * ILUMINACIÓN: BORDES SUPERIOR E INFERIOR
+ * Crea gradientes desde arriba y desde abajo hacia el centro
+ */
+body::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    
+    /* Gradiente superior: Cyan neón */
+    /* Gradiente inferior: Magenta neón */
+    background: 
+        linear-gradient(180deg,             /* Gradiente de arriba hacia abajo */
+            rgba(0, 255, 255, 0.5) 0%,      /* Cyan al 50% de opacidad */
+            transparent 20%                  /* Se desvanece al 20% de altura */
+        ),
+        linear-gradient(0deg,                /* Gradiente de abajo hacia arriba */
+            rgba(255, 0, 255, 0.5) 0%,      /* Magenta al 50% de opacidad */
+            transparent 20%                  /* Se desvanece al 20% de altura */
+        );
+    
+    filter: blur(60px);                     /* Difumina el efecto para look suave */
+}
+
+/**
+ * ILUMINACIÓN: BORDES IZQUIERDO Y DERECHO
+ * Crea gradientes desde los lados hacia el centro
+ */
+body::after {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Gradiente izquierdo: Magenta neón */
+    /* Gradiente derecho: Cyan neón */
+    background: 
+        linear-gradient(90deg,               /* Gradiente de izquierda a derecha */
+            rgba(255, 0, 255, 0.4) 0%,      /* Magenta al 40% de opacidad */
+            transparent 15%                  /* Se desvanece al 15% del ancho */
+        ),
+        linear-gradient(270deg,              /* Gradiente de derecha a izquierda */
+            rgba(0, 255, 255, 0.4) 0%,      /* Cyan al 40% de opacidad */
+            transparent 15%                  /* Se desvanece al 15% del ancho */
+        );
+    
+    filter: blur(60px);                     /* Difumina el efecto para look suave */
+}
+
+/* ========================================
+   MEJORAS VISUALES DEL FORMULARIO
+   ======================================== */
+
+/**
+ * CONTENEDOR PRINCIPAL
+ * Asegura que el contenido del formulario esté por encima de la iluminación
+ */
+.max-w-7xl {
+    position: relative;                     /* Necesario para que z-index funcione */
+    z-index: 10;                            /* Por encima de los efectos de iluminación */
+}
+
+/**
+ * TARJETA DEL FORMULARIO
+ * Efecto glassmorphism (cristal esmerilado) para que se vea elegante
+ */
+.bg-white {
+    background: rgba(255, 255, 255, 0.95) !important;  /* Blanco semi-transparente */
+    backdrop-filter: blur(10px);                        /* Desenfoque del fondo */
+    border: 1px solid rgba(255, 255, 255, 0.3);        /* Borde sutil */
+}
+
+/**
+ * CAMPOS DE ENTRADA (inputs y selects)
+ * Mejora la experiencia visual con transiciones suaves
+ */
+input[type="text"],
+input[type="email"],
+select {
+    transition: all 0.3s ease;              /* Transición suave para todos los cambios */
+    background-color: rgba(255, 255, 255, 0.9);  /* Fondo blanco semi-transparente */
+}
+
+/**
+ * ESTADO FOCUS DE LOS CAMPOS
+ * Efecto de resplandor cuando el usuario hace clic en un campo
+ */
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+    box-shadow: 
+        0 0 0 3px rgba(99, 102, 241, 0.1),  /* Anillo exterior suave */
+        0 0 20px rgba(99, 102, 241, 0.2);   /* Resplandor neón sutil */
+    transform: translateY(-1px);             /* Levanta ligeramente el campo */
+}
+
+/**
+ * BOTÓN DE ENVÍO
+ * Configuración base para efectos hover
+ */
+button[type="submit"] {
+    transition: all 0.3s ease;              /* Transición suave para efectos */
+    position: relative;                      /* Necesario para efectos adicionales */
+}
+
+/**
+ * EFECTO HOVER DEL BOTÓN
+ * Se activa cuando el usuario pasa el mouse sobre el botón
+ */
+button[type="submit"]:hover {
+    transform: translateY(-2px);             /* Levanta el botón 2px */
+    box-shadow: 
+        0 10px 25px rgba(99, 102, 241, 0.3),  /* Sombra pronunciada */
+        0 0 30px rgba(99, 102, 241, 0.2);     /* Resplandor neón */
+}
+
+/**
+ * ETIQUETAS (labels)
+ * Mejora la legibilidad y jerarquía visual
+ */
+label {
+    font-weight: 600;                       /* Texto semi-bold */
+    color: #374151;                         /* Gris oscuro */
+    margin-bottom: 0.5rem;                  /* Espacio debajo de la etiqueta */
+}
+
+/* ========================================
+   DISEÑO RESPONSIVE
+   ======================================== */
+
+/**
+ * TABLETS (pantallas medianas)
+ * Reduce el blur para mejor rendimiento en dispositivos móviles
+ */
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        filter: blur(40px);                 /* Blur reducido a 40px */
+    }
+}
+
+/**
+ * MÓVILES (pantallas pequeñas)
+ * Reduce aún más los efectos para ahorrar recursos
+ */
+@media (max-width: 640px) {
+    body::before,
+    body::after {
+        opacity: 0.5;                       /* Reduce la intensidad al 50% */
+        filter: blur(30px);                 /* Blur reducido a 30px */
+    }
+}
+
+/* ========================================
+   ANIMACIÓN OPCIONAL (DESCOMENTADA)
+   ======================================== 
+   
+   Si quieres que la iluminación tenga un efecto de "pulso",
+   descomenta el siguiente código:
+   
+@keyframes neonPulse {
+    0%, 100% { 
+        opacity: 0.7; 
+    }
+    50% { 
+        opacity: 0.9; 
+    }
+}
+
+body::before,
+body::after {
+    animation: neonPulse 4s ease-in-out infinite;
+}
+
+*/
+
+/* ========================================
+   PALETA DE COLORES NEÓN (REFERENCIA)
+   ======================================== 
+   
+   Para cambiar los colores, usa estos valores en rgba():
+   
+   - Cyan neón:     rgba(0, 255, 255, 0.5)
+   - Magenta neón:  rgba(255, 0, 255, 0.5)
+   - Verde neón:    rgba(0, 255, 100, 0.5)
+   - Amarillo neón: rgba(255, 255, 0, 0.5)
+   - Azul neón:     rgba(0, 100, 255, 0.5)
+   - Rojo neón:     rgba(255, 0, 100, 0.5)
+   - Morado neón:   rgba(150, 0, 255, 0.5)
+   - Rosa neón:     rgba(255, 20, 147, 0.5)
+   
+   El último valor (0.5) es la opacidad.
+   Valores recomendados: 0.3 a 0.7
+*/
