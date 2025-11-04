@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Preregistro;
 use Illuminate\Http\Request;
 use App\Models\Facultad;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ConfirmarCorreoMail;
 
 class PreregistroController extends Controller
 {
@@ -30,19 +33,22 @@ class PreregistroController extends Controller
             'campana_marketing' => 'nullable|string|max:50',
         ]);
 
-        // Opcional: añade fecha si quieres forzarla aquí
-        if (empty($validated['fecha_preregistro'])) {
-            $validated['fecha_preregistro'] = now()->toDateString();
-        }
+        // Generar token de confirmación único
+        $validated['token_confirmacion'] = Str::random(60);
+        $validated['confirmado'] = false;
 
+        // Crear el prerregistro
+        $preregistro = Preregistro::create($validated);
+
+        // Enviar correo de confirmación
         try {
-            Preregistro::create($validated);
+            Mail::to($preregistro->email)->send(new ConfirmarCorreoMail($preregistro));
         } catch (\Exception $e) {
-            \Log::error('Error guardando prerregistro: '.$e->getMessage(), ['validated' => $validated]);
-            return redirect()->back()->withInput()->withErrors('Ocurrió un error al guardar. Contacte al administrador.');
+            \Log::error("Error enviando correo a {$preregistro->email}: " . $e->getMessage());
+            return redirect()->back()->with('error', 'No se pudo enviar el correo de confirmación.');
         }
 
-        return redirect()->back()->with('success', '¡Prerregistro enviado correctamente!');
+        return redirect()->back()->with('success', '¡Prerregistro enviado! Revisa tu correo para confirmar tu registro.');
     }
 
     public function show($id)

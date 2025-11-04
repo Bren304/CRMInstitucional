@@ -6,7 +6,7 @@
 </head>
 <body>
     <h2>Hola {{ $nombre }},</h2>
-    <p>Gracias por preregistrarte. Para confirmar tu correo, haz clic en el siguiente enlace:</p>
+    <p>Gracias por contactarnos. Para confirmar tu correo, haz clic en el siguiente enlace:</p>
     <p>
         <a href="{{ $urlConfirmacion }}">Confirmar correo</a>
     </p>
