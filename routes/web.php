@@ -6,7 +6,10 @@ use App\Http\Controllers\FacultadController;
 use App\Http\Controllers\CarreraController;
 use App\Http\Controllers\PreregistroController;
 use App\Http\Controllers\Admin\PreregistroController as AdminPreregistroController;
+<<<<<<< HEAD
 use App\Http\Controllers\Admin\ProspectoController;
+=======
+>>>>>>> Views
 
 Route::resource('preregistros', PreregistroController::class)->only([
     'create', 'store'
@@ -16,12 +19,17 @@ Route::get('/mass-email', [MassEmailController::class, 'index'])->name('mass_ema
 Route::post('/mass-email', [MassEmailController::class, 'store'])->name('mass_email.store');
 
 Route::prefix('admin')->name('admin.')->group(function () {
+<<<<<<< HEAD
     //Preregistros
     Route::get('/preregistros', [AdminPreregistroController::class, 'index'])->name('preregistros.index');
     Route::post('/preregistros/enviar', [AdminPreregistroController::class, 'enviarCorreos'])->name('preregistros.enviar');
     //Prospectos
     Route::get('/prospectos', [ProspectoController::class, 'index'])->name('prospectos.index');
     Route::put('/prospectos/{id}/estado', [ProspectoController::class, 'actualizarEstado'])->name('prospectos.actualizarEstado');
+=======
+    Route::get('/preregistros', [AdminPreregistroController::class, 'index'])->name('preregistros.index');
+    Route::post('/preregistros/enviar', [AdminPreregistroController::class, 'enviarCorreos'])->name('preregistros.enviar');
+>>>>>>> Views
 });
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');

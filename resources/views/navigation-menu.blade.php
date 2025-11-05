@@ -1,36 +1,171 @@
-<!-- resources/views/layouts/navigation.blade.php -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM - Sidebar Navigation</title>
 
-<header class="bg-gray-900 text-white shadow-md">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <!-- Logo y nombre -->
-        <div class="flex items-center space-x-3">
-            <img src="{{ asset('images/Logo-UTS.png') }}" alt="UTS Logo" class="h-8 w-8">
-            <h1 class="text-2xl font-bold text-green-400">CRM UTS</h1>
-        </div>
+    <!-- Carga Tailwind CSS desde CDN para usar utilidades de diseño responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-        <!-- Navegación -->
-        <nav class="space-x-8 text-sm font-medium">
-            <a href="{{ route('dashboard') }}" 
-               class="text-gray-300 hover:text-green-400 transition">Dashboard</a>
+    <style>
+        /* 
+           Definición de estilos personalizados para la barra lateral (sidebar)
+           Por defecto, se encuentra oculta (desplazada hacia la izquierda con transform)
+        */
+        .sidebar {
+            transition: transform 0.3s ease-in-out; /* animación suave al abrir/cerrar */
+            transform: translateX(-100%); /* oculta el sidebar fuera de la pantalla */
+        }
 
-            <a href="{{ url('preregistros/create') }}" 
-               class="text-gray-300 hover:text-green-400 transition">Preregistros</a>
+        /* 
+           Clase que se aplica dinámicamente cuando el usuario abre el menú
+           Devuelve el sidebar a su posición visible
+        */
+        .sidebar-open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
 
-            <a href="#" class="text-gray-300 hover:text-green-400 transition">Reportes</a>
+<body class="bg-gray-100">
+    <!-- 
+        Contenedor principal del layout.
+        Livewire requiere un único elemento raíz, por eso todo está dentro de un solo <div>.
+    -->
+    <div>
 
-            <a href="#" class="text-gray-300 hover:text-green-400 transition">Usuarios</a>
-        </nav>
+        <!-- ========================== -->
+        <!-- ENCABEZADO SUPERIOR (HEADER) -->
+        <!-- ========================== -->
+        <header class="bg-gray-900 text-white shadow-md fixed top-0 left-0 right-0 z-50">
+            <div class="px-6 py-4 flex justify-between items-center">
+                
+                <!-- Sección izquierda: botón hamburguesa + logo + título -->
+                <div class="flex items-center space-x-3">
+                    <!-- Botón que abre/cierra el menú lateral -->
+                    <button id="menu-toggle" 
+                            class="text-gray-300 hover:text-green-400 focus:outline-none mr-2 z-50">
+                        <!-- Ícono de menú hamburguesa -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Logo institucional -->
+                    <img src="https://www.uts.edu.co/sitio/wp-content/uploads/2019/10/favicon-1-1.png" 
+                         alt="Logo" class="w-10 h-10"/>
+                    
+                    <!-- Título del sistema -->
+                    <h1 class="text-2xl font-bold text-green-400">CRM</h1>
+                </div>
 
-        <!-- Usuario y logout -->
-        <div class="flex items-center space-x-3">
-            <span class="text-gray-400 text-sm">Hola, {{ Auth::user()->name }}</span>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" 
-                        class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md text-sm transition">
-                    Cerrar sesión
-                </button>
-            </form>
-        </div>
+                <!-- Sección derecha: nombre de usuario y botón de cerrar sesión -->
+                <div class="flex items-center space-x-4">
+                    <!-- Muestra el nombre del usuario autenticado -->
+                    <span class="text-gray-400 text-sm hidden sm:block">
+                        Hola, {{ Auth::user()->name }}
+                    </span>
+
+                    <!-- Formulario de cierre de sesión -->
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" 
+                                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm transition duration-200 font-medium">
+                            Cerrar sesión
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <!-- =================================================== -->
+        <!-- CAPA OSCURA DE FONDO (overlay) QUE APARECE CON EL MENÚ -->
+        <!-- =================================================== -->
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 z-40 hidden"></div>
+
+        <!-- ========================== -->
+        <!-- BARRA LATERAL (SIDEBAR) -->
+        <!-- ========================== -->
+        <aside id="sidebar" 
+               class="sidebar fixed top-0 left-0 h-full w-64 bg-gray-800 shadow-lg z-50 pt-20">
+            
+            <!-- Menú de navegación dentro del sidebar -->
+            <nav class="flex flex-col p-6 space-y-2">
+                <!-- Enlace: Dashboard -->
+                <a href="{{ route('dashboard') }}" 
+                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                
+                <!-- Enlace: Preregistros -->
+                <a href="{{ url('preregistros/create') }}" 
+                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span class="font-medium">Preregistros</span>
+                </a>
+                
+                <!-- Enlace: Reportes -->
+                <a href="#" 
+                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span class="font-medium">Reportes</span>
+                </a>
+                
+                <!-- Enlace: Usuarios -->
+                <a href="#" 
+                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <span class="font-medium">Usuarios</span>
+                </a>
+            </nav>
+        </aside>
     </div>
-</header>
+
+    <!-- ========================== -->
+    <!-- SCRIPT PRINCIPAL DE CONTROL -->
+    <!-- ========================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Referencias a los elementos interactivos
+            const menuToggle = document.getElementById('menu-toggle'); // Botón hamburguesa
+            const sidebar = document.getElementById('sidebar'); // Barra lateral
+            const overlay = document.getElementById('overlay'); // Capa oscura de fondo
+            
+            // Función que alterna la visibilidad del sidebar y el overlay
+            function toggleSidebar() {
+                sidebar.classList.toggle('sidebar-open');
+                overlay.classList.toggle('hidden');
+            }
+            
+            // Abre/cierra el menú al hacer clic en el botón hamburguesa
+            menuToggle.addEventListener('click', toggleSidebar);
+
+            // Cierra el menú si se hace clic fuera del sidebar (sobre el overlay)
+            overlay.addEventListener('click', toggleSidebar);
+
+            // Cierra el menú automáticamente al hacer clic en cualquier enlace del sidebar
+            const sidebarLinks = sidebar.querySelectorAll('a');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    toggleSidebar();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -15,14 +15,11 @@
 <body class="antialiased bg-gray-900 text-white min-h-screen flex flex-col">
 
     <!-- Barra superior -->
-    <header class="flex justify-between items-center px-6 sm:px-8 lg:px-12 py-6 bg-gray-800 shadow-lg">
-        <div class="flex items-center space-x-4">
-            <div class="h-12 w-12 overflow-hidden rounded-lg bg-white flex items-center justify-center p-1">
-                <img src="{{ asset('images/Logo-UTS.png') }}" 
-                     alt="UTS Logo" 
-                     class="object-contain h-full w-full">
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-green-400">CRM UTS</h1>
+    <header class="flex justify-between items-center px-6 sm:px-8 lg:px-12 py-6 #2E2E2EFF  shadow-lg">
+        <div class="flex items-center space-x-4">  
+            <img src="https://www.uts.edu.co/sitio/wp-content/uploads/2019/10/favicon-1-1.png"
+             alt="Logo" style="max-width: 10%; height: 10;"/>
+            <h1 class="text-2xl sm:text-3xl font-bold text-green-400"> CRM</h1>
         </div>
 
         @if (Route::has('login'))
@@ -52,23 +49,33 @@
     <main class="relative flex-1 flex flex-col items-center justify-center overflow-hidden py-12 px-6">
 
         <!-- Carrusel de fondo -->
+         <div class="carrusel">
         <div class="absolute inset-0 w-full h-full overflow-hidden z-0">
             <div class="carousel w-full h-full">
                 <div class="absolute inset-0 animate-fade bg-contain bg-center bg-no-repeat bg-gray-900"
-                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2020/10/banner-estudiantes.jpg'); animation-delay: 0s;"></div>
+                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2025/10/9-TECNOLOGI%CC%81A-EN-MERCADEO-Y-GESTIO%CC%81N-COMERCIAL.jpg'); animation-delay: 0s;"></div>
                 <div class="absolute inset-0 animate-fade bg-contain bg-center bg-no-repeat bg-gray-900"
-                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2020/05/WhatsApp-Image-2020-05-07-at-9.35.47-AM.jpeg'); animation-delay: 6s;"></div>
+                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2025/10/11-TECNOLOGI%CC%81A-EN-GESTIO%CC%81N-EMPRESARIAL.jpg'); animation-delay: 6s;"></div>
                 <div class="absolute inset-0 animate-fade bg-contain bg-center bg-no-repeat bg-gray-900"
-                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2022/10/tutores.jpeg'); animation-delay: 12s;"></div>
+                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2025/10/33-INGENIERI%CC%81A-CIVIL.jpg'); animation-delay: 12s;"></div>
+                <div class="absolute inset-0 animate-fade bg-contain bg-center bg-no-repeat bg-gray-900"
+                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2025/10/13-TECNOLOGI%CC%81A-EN-GESTIO%CC%81N-AGROINDUSTRIAL.jpg'); animation-delay: 12s;"></div>
+                <div class="absolute inset-0 animate-fade bg-contain bg-center bg-no-repeat bg-gray-900"
+                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2025/10/15-INGENIERI%CC%81A-ELECTRO%CC%81NICA.jpg'); animation-delay: 12s;"></div>
+                <div class="absolute inset-0 animate-fade bg-contain bg-center bg-no-repeat bg-gray-900"
+                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2019/10/ing-sistemas.jpg'); animation-delay: 12s;"></div>
+                <div class="absolute inset-0 animate-fade bg-contain bg-center bg-no-repeat bg-gray-900"
+                    style="background-image: url('https://www.uts.edu.co/sitio/wp-content/uploads/2025/10/1-TECNOLOGI%CC%81A-EN-ENTRENAMIENTO-DEPORTIVO.jpg'); animation-delay: 12s;"></div>            
+            </div>    
             </div>
             <div class="absolute inset-0 bg-gray-900 bg-opacity-40"></div>
         </div>
-
+        </div>
         <!-- Texto encima del carrusel -->
         <div class="carta">
         
         <div class="relative z-10 text-center px-6 max-w-4xl">
-            <div class="bg-black bg-opacity-70 backdrop-blur-sm rounded-2xl p-8 sm:p-10 lg:p-12 shadow-2xl">
+            <div class=" bg-opacity-70 backdrop-blur-sm rounded-2xl p-8 sm:p-10 lg:p-12 shadow-2xl">
                 <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-green-400 mb-6 leading-tight">
                     Bienvenido al CRM UTS
                 </h2>
@@ -88,9 +95,9 @@
     </main>
 
     <!-- Pie de página -->
-    <footer class="text-center text-gray-400 text-sm py-6 bg-gray-800 border-t border-gray-700 mt-auto">
+    <footer class="text-center text-sm py-6  mt-auto shadow-t-lg shadow-md -top-4 relative ">
         <p class="mb-1">© {{ date('Y') }} CRM UTS</p>
-        <p class="text-gray-500">Desarrollado por Unidad de Sistemas</p>
+        <p class="mb-1">Desarrollado por Unidad de Sistemas</p>
     </footer>
 
     <!-- Animaciones -->
@@ -112,18 +119,20 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #1f2937;
-            color: #f9fafb; 
+            background-color: #2E2E2EFF ;
+            color: #FFFFFFFF; 
         }
 
         .carta {
-            background: rgba(0, 0, 0, 0.22);
-            border-radius: 1rem;
-            padding: 1rem;
-            box-shadow: 0 5px 32px 0 rgba(31, 38, 135, 0.26);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            height: auto;
+            width: 800px;
+            z-index: 1;
+        }
+        .carrusel {
+            position: absolute;
+            margin-top: 20px;
+            width: 1600px;
+            height: 630px;
         }
     </style>
 </body>
