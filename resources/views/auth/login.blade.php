@@ -1,14 +1,10 @@
-{{-- 
-    Archivo: resources/views/auth/login.blade.php
-    Descripción: Formulario de inicio de sesión.
-    Usa el layout y los estilos definidos en guest.blade.php.
---}}
-
 <x-guest-layout>
     <x-authentication-card>
         <x-slot name="logo">
-            <img src="https://www.uts.edu.co/sitio/wp-content/uploads/2019/10/favicon-1-1.png"
+            <!--<img src="https://www.uts.edu.co/sitio/wp-content/uploads/2019/10/favicon-1-1.png"
              alt="Logo" style="max-width: 20%; height: 10;"/>
+            -->
+            <h1 class="text-2xl font-bold text-uts-green">CRM</h1>
         </x-slot>
 
         <x-validation-errors class="mb-4" />
@@ -33,7 +29,7 @@
             </div>
 
             <div class="block mt-4">
-                <label for="remember_me" class="flex items-center text-gray-300">
+                <label for="remember_me" class="flex items-center text-black">
                     <x-checkbox id="remember_me" name="remember" class="border-gray-400" />
                     <span class="ms-2 text-sm">{{ __('Recordarme') }}</span>
                 </label>
@@ -46,7 +42,7 @@
                     </a>
                 @endif
 
-                <x-button class="ms-4 btn-primario">
+                <x-button class="ms-4 bg-uts-green hover:bg-uts-green">
                     {{ __('Iniciar sesión') }}
                 </x-button>
             </div>
