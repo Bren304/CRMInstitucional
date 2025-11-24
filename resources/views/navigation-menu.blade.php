@@ -34,18 +34,14 @@
         Livewire requiere un único elemento raíz, por eso todo está dentro de un solo <div>.
     -->
     <div>
-
-        <!-- ========================== -->
-        <!-- ENCABEZADO SUPERIOR (HEADER) -->
-        <!-- ========================== -->
-        <header class="bg-gray-900 text-white shadow-md fixed top-0 left-0 right-0 z-50">
+        <header class="bg-white text-black shadow-md fixed top-0 left-0 right-0 z-50">
             <div class="px-6 py-4 flex justify-between items-center">
                 
                 <!-- Sección izquierda: botón hamburguesa + logo + título -->
                 <div class="flex items-center space-x-3">
                     <!-- Botón que abre/cierra el menú lateral -->
                     <button id="menu-toggle" 
-                            class="text-gray-300 hover:text-green-400 focus:outline-none mr-2 z-50">
+                            class="text-gray-300 hover:text-uts-green focus:outline-none mr-2 z-50">
                         <!-- Ícono de menú hamburguesa -->
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
@@ -54,11 +50,13 @@
                     </button>
                     
                     <!-- Logo institucional -->
+                    <!--
                     <img src="https://www.uts.edu.co/sitio/wp-content/uploads/2019/10/favicon-1-1.png" 
                          alt="Logo" class="w-10 h-10"/>
+                    -->
                     
                     <!-- Título del sistema -->
-                    <h1 class="text-2xl font-bold text-green-400">CRM</h1>
+                    <h1 class="text-2xl font-bold text-uts-green">CRM</h1>
                 </div>
 
                 <!-- Sección derecha: nombre de usuario y botón de cerrar sesión -->
@@ -72,7 +70,7 @@
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" 
-                                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm transition duration-200 font-medium">
+                                class="bg-uts-green text-white px-4 hover:text-gray-500 py-2 rounded-md text-sm transition duration-200 font-medium">
                             Cerrar sesión
                         </button>
                     </form>
@@ -80,57 +78,62 @@
             </div>
         </header>
 
-        <!-- =================================================== -->
         <!-- CAPA OSCURA DE FONDO (overlay) QUE APARECE CON EL MENÚ -->
-        <!-- =================================================== -->
         <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 z-40 hidden"></div>
 
-        <!-- ========================== -->
         <!-- BARRA LATERAL (SIDEBAR) -->
-        <!-- ========================== -->
         <aside id="sidebar" 
-               class="sidebar fixed top-0 left-0 h-full w-64 bg-gray-800 shadow-lg z-50 pt-20">
+               class="sidebar fixed top-0 left-0 h-full w-64 bg-gray-100 shadow-lg z-50 pt-20">
             
             <!-- Menú de navegación dentro del sidebar -->
             <nav class="flex flex-col p-6 space-y-2">
                 <!-- Enlace: Dashboard -->
                 <a href="{{ route('dashboard') }}" 
-                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
+                   class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                               d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
                     </svg>
-                    <span class="font-medium">Dashboard</span>
+                    <span class="font-medium">Inicio</span>
                 </a>
                 
                 <!-- Enlace: Preregistros -->
                 <a href="{{ url('preregistros/create') }}" 
-                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
+                   class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
-                    <span class="font-medium">Preregistros</span>
+                    <span class="font-medium">Interesados</span>
                 </a>
-                
-                <!-- Enlace: Reportes -->
-                <a href="#" 
-                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                    </svg>
-                    <span class="font-medium">Reportes</span>
-                </a>
-                
-                <!-- Enlace: Usuarios -->
-                <a href="#" 
-                   class="flex items-center space-x-3 text-gray-300 hover:text-green-400 hover:bg-gray-700 px-4 py-3 rounded-lg transition duration-200">
+
+                <!-- Enlace: Prospectos -->
+                <a href="{{ url('admin/prospectos') }}" 
+                   class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                               d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                     </svg>
-                    <span class="font-medium">Usuarios</span>
+                    <span class="font-medium">Prospectos</span>
+                </a>
+                
+                <!-- Enlace: Carreras -->
+                <a href="{{ url('carreras') }}" 
+                   class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span class="font-medium">Carreras</span>
+                </a>
+
+                <a href="{{ url('/mass-email') }}" 
+                   class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"></path>
+                    </svg>
+                    <span class="font-medium">Correos</span>
                 </a>
             </nav>
         </aside>

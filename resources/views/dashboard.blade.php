@@ -1,99 +1,118 @@
 <x-app-layout>
-    <style>
-        body {
-            background-color: #111827 !important;
-            color: #f9fafbff;
-        }
+    <div class="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 via-white to-gray-100">
+        <main class="flex-1 px-4 sm:px-6 lg:px-8 py-12">
+            <div class="max-w-7xl mx-auto">
 
-        main {
-            background-color: transparent !important;
-        }
+                <!-- Header -->
+                <header class="text-center mb-16 mt-10">
+                    <h1 class="text-4xl font-bold text-gray-900 tracking-tight">
+                        Panel de Control
+                    </h1>
+                    <p class="mt-4 text-gray-600 max-w-xl mx-auto">
+                        Bienvenido al <span class="text-uts-green font-semibold">CRM UTS</span>. 
+                        Administra preregistros, estudiantes y usuarios desde un solo lugar.
+                    </p>
+                </header>
 
-        .card {
-            background-color: #ffffffcc;
-            color: #111827;
-            border-radius: 1rem;
-            margin-top: 10px;
-            transition: all 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-        }
+                <!-- Botón Principal -->
+                <div class="flex justify-center mb-16">
+                    <a href="{{ url('preregistros/create') }}"
+                       class="group inline-flex items-center px-10 py-4 rounded-xl bg-uts-green text-white font-semibold shadow-lg hover:shadow-2xl hover:bg-green-700 transition-all duration-300 hover:-translate-y-1">
+                        <svg class="w-6 h-6 mr-3 group-hover:rotate-90 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Crear Nuevo Preregistro
+                    </a>
+                </div>
 
-        .btn-green {
-            background-color: #08FB00FF;
-            color: white;
-            font-weight: 600;
-            border-radius: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            transition: all 0.3s ease;
-        }
+                <!-- Tarjetas estadísticas -->
+                <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
 
-        .btn-green:hover {
-            background-color: #9FECD9FF;
-            transform: scale(1.03);
-        }
+                    <!-- Componente Tarjeta -->
+                    @php
+                        $cards = [
+                            [
+                                'title' => 'Total Interesados',
+                                'value' => $totalInteresados,
+                                'color' => 'blue',
+                                'badge' => 'Total',
+                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>',
+                                'footer_icon_color' => 'text-green-500',
+                                'footer_text' => 'Registro histórico'
+                            ],
+                            [
+                                'title' => 'Prospectos',
+                                'value' => $prospectos ?? 0,
+                                'color' => 'green',
+                                'badge' => 'Activos',
+                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/>',
+                                'footer_icon_color' => 'text-uts-green',
+                                'footer_text' => 'En seguimiento'
+                            ],
+                            [
+                                'title' => 'Interesados Perdidos',
+                                'value' => $interesadosPerdidos ?? 0,
+                                'color' => 'red',
+                                'badge' => 'Inactivos',
+                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"/>',
+                                'footer_icon_color' => 'text-red-500',
+                                'footer_text' => 'Requiere atención'
+                            ],
+                        ];
+                    @endphp
 
-        h1,
-        h2,
-        h3 {
-            color: #000000FF;
-        }
+                    @foreach($cards as $card)
+                        <div class="group relative bg-white/80 backdrop-blur-lg border border-gray-200 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 overflow-hidden">
 
-        footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background-color: #111827;
-            text-align: center;
-            padding: 10px 0;
-            font-size: 0.875rem;
-            color: #9ca3af;
-            border-top: 1px solid #1f2937;
-            z-index: 50;
-        }
-    </style>
+                            <!-- Glow decorativo -->
+                            <div class="absolute top-0 right-0 w-40 h-40 bg-{{ $card['color'] }}-100/50 rounded-full -mr-20 -mt-20 opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
 
-    <main class="flex-grow px-8 py-10">
-        <div class="max-w-7xl mx-auto">
-            <br>
-            <br>
-            <h2 class="text-3xl font-bold mb-6 text-green-400">Panel Principal</h2>
+                            <div class="relative z-10">
+                                <!-- Header -->
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="p-3 rounded-xl bg-{{ $card['color'] }}-100 group-hover:scale-110 transition-transform">
+                                        <svg class="w-9 h-9 text-{{ $card['color'] }}-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            {!! $card['icon'] !!}
+                                        </svg>
+                                    </div>
+                                    <span class="px-3 py-1 text-xs font-semibold rounded-full bg-{{ $card['color'] }}-100 text-{{ $card['color'] }}-800">
+                                        {{ $card['badge'] }}
+                                    </span>
+                                </div>
 
-            <p class="text-gray-300 mb-10 max-w-3xl">
-                Bienvenido al <span class="text-green-400 font-semibold">CRM UTS</span>.
-                Aquí puedes administrar los preregistros, estudiantes y usuarios del sistema.
-            </p>
-            <br>
-            <div class="flex justify-center mb-10">
-                <a href="{{ url('preregistros/create') }}" class="btn-green shadow-lg">
-                    Crear nuevo preregistro
-                </a>
+                                <h3 class="text-lg font-medium text-gray-700 mb-1">{{ $card['title'] }}</h3>
+                                <p class="text-5xl font-bold text-gray-900">{{ $card['value'] }}</p>
+
+                                <div class="flex items-center text-sm text-gray-500 mt-2">
+                                    <svg class="w-4 h-4 mr-1 {{ $card['footer_icon_color'] }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    {{ $card['footer_text'] }}
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </section>
             </div>
+        </main>
 
-            <!-- Tarjetas -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="card p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-green-700 mb-2">Estudiantes Registrados</h3>
-                    <p class="text-4xl font-bold text-gray-800">128</p>
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 mt-16">
+            <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center text-gray-600">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-uts-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/>
+                    </svg>
+                    © {{ date('Y') }} <strong class="font-semibold">CRM UTS</strong>
                 </div>
 
-                <div class="card p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-green-700 mb-2">Preregistros Pendientes</h3>
-                    <p class="text-4xl font-bold text-gray-800">42</p>
-                </div>
-
-                <div class="card p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-green-700 mb-2">Usuarios Activos</h3>
-                    <p class="text-4xl font-bold text-gray-800">8</p>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-uts-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16"/>
+                    </svg>
+                    Programa de <strong class="font-semibold">Sistemas</strong>
                 </div>
             </div>
-        </div>
-    </main>
-    <br>
-    <footer class="text-center text-gray-500 text-sm py-6 bg-gray-900">
-        © {{ date('Y') }} CRM UTS — Desarrollado por <span class="text-green-400 font-semibold">Unidad de Sistemas</span>
-    </footer>
+        </footer>
+    </div>
 </x-app-layout>
