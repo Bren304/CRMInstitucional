@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Carrera;
+use App\Models\Facultad;
 use Illuminate\Http\Request;
 
 class CarreraController extends Controller
@@ -10,7 +11,13 @@ class CarreraController extends Controller
     public function index()
     {
         $carreras = Carrera::with('facultad')->get();
-        return response()->json($carreras);
+        return view('carreras.index', compact('carreras'));
+    }
+
+    public function create()
+    {
+        $facultades = Facultad::all();    
+        return view('carreras.create', compact('facultades'));
     }
 
     public function store(Request $request)
@@ -28,26 +35,56 @@ class CarreraController extends Controller
             'facultad_id' => 'required|exists:facultades,id',
         ]);
 
-        $carrera = Carrera::create($validated);
-        return response()->json($carrera, 201);
+        Carrera::create($validated);
+
+        return redirect()->route('carreras.index')
+            ->with('success', 'Carrera creada correctamente.');
     }
 
-    public function show($SNIES)
+    public function show($id)
     {
-        $carrera = Carrera::with('facultad')->findOrFail($SNIES);
+        $carrera = Carrera::with('facultad')->findOrFail($id);
         return response()->json($carrera);
     }
 
-    public function update(Request $request, $SNIES)
+    public function edit($id)
     {
-        $carrera = Carrera::findOrFail($SNIES);
-        $carrera->update($request->all());
-        return response()->json($carrera);
+        $carrera = Carrera::findOrFail($id);
+        $facultades = Facultad::all();
+
+        return view('carreras.edit', compact('carrera', 'facultades'));
     }
 
-    public function destroy($SNIES)
+    public function update(Request $request, $id)
     {
-        Carrera::destroy($SNIES);
-        return response()->json(['message' => 'Carrera eliminada correctamente']);
+        $carrera = Carrera::findOrFail($id);
+
+        $validated = $request->validate([
+            'SNIES' => 'sometimes|required|string|unique:carreras,SNIES,' . $id,
+            'nombre' => 'sometimes|required|string|max:255',
+            'descripcion' => 'nullable|string',
+            'nivel' => 'sometimes|required|in:Pregrado,Tecnológico',
+            'modalidad' => 'sometimes|required|string',
+            'duracion' => 'sometimes|required|integer|min:1',
+            'creditos' => 'sometimes|required|integer|min:1',
+            'valor_semestre' => 'sometimes|required|numeric|min:0',
+            'valor_matricula' => 'sometimes|required|numeric|min:0',
+            'facultad_id' => 'sometimes|required|exists:facultades,id',
+        ]);
+
+        $carrera->update($validated);
+
+        return redirect()
+            ->route('carreras.index')
+            ->with('success', 'Carrera actualizada correctamente');
+    }
+
+    public function destroy($id)
+    {
+        $carrera = Carrera::findOrFail($id);
+        $carrera->delete();
+        
+        return redirect()->route('carreras.index')
+            ->with('success', 'Carrera eliminada correctamente.');
     }
 }
