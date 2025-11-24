@@ -19,5 +19,29 @@ export default {
         },
     },
 
+    theme: {
+        extend: {
+            colors: {
+                'uts-light': '#ffffff',
+                'uts-green': '#c3d730',
+                'uts-green-dark': '#b5c820',
+            },
+            keyframes: {
+                fade: {
+                '0%': { opacity: '0' },
+                '10%': { opacity: '1' },
+                '30%': { opacity: '1' },
+                '40%': { opacity: '0' },
+                '100%': { opacity: '0' },
+                },
+            },
+            animation: {
+                fade: 'fade 18s infinite',
+            },
+            fontFamily: {
+                inter: ['Inter', 'sans-serif'],
+            },
+        },
+    },
     plugins: [forms, typography],
 };
