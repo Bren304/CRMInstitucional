@@ -1,16 +1,5 @@
-<x-app-layout>
-    {{-- 
-        ================================================
-        VINCULACIÓN DE ESTILOS PERSONALIZADOS
-        ================================================
-        
-        IMPORTANTE: Este link carga el archivo CSS desde public/css/
-        NO requiere compilación con Vite/Webpack.
-        
-        Para modificar los estilos, edita: public/css/preregistro.css
-        Los cambios se verán inmediatamente al recargar la página.
-    --}}
-    <link rel="stylesheet" href="{{ asset('css/preregistro.css') }}">
+<x-guest-layout>
+    {{-- <link rel="stylesheet" href="{{ asset('css/preregistro.css') }}"> --}}
 
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -22,21 +11,6 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    {{-- 
-                        ================================================
-                        FORMULARIO DE PRERREGISTRO
-                        ================================================
-                        
-                        Este formulario permite a los usuarios prerregistrarse
-                        seleccionando una facultad y un programa de interés.
-                        
-                        FLUJO:
-                        1. Usuario completa nombre y email
-                        2. Usuario selecciona una facultad
-                        3. JavaScript carga las carreras de esa facultad
-                        4. Usuario selecciona una carrera
-                        5. Se envía el formulario
-                    --}}
                     <form action="{{ route('preregistros.store') }}" method="POST" class="space-y-4">
                         @csrf
 
@@ -64,12 +38,25 @@
                             />
                         </div>
 
+                        {{-- Teléfono --}}
+                        <div>
+                            <label class="block font-medium text-gray-700">Teléfono</label>
+                            <input 
+                                type="tel" 
+                                name="telefono"
+                                placeholder="Ej: 3104567890"
+                                pattern="[0-9]{7,10}"
+                                class="w-full mt-1 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            />
+                            <small class="text-gray-500">Ingrese un número de 7 a 10 dígitos (solo números).</small>
+                        </div>
+
                         {{-- Campo: Facultad --}}
                         <div>
                             <label class="block font-medium text-gray-700">Facultad</label>
                             <select 
-                                id="facultad" 
-                                name="facultad" 
+                                id="facultad_id" 
+                                name="facultad_id" 
                                 required
                                 class="w-full mt-1 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                             >
@@ -80,13 +67,13 @@
                             </select>
                         </div>
 
-                        {{-- Campo: Programa de interés (se llena dinámicamente) --}}
+                        {{-- Campo: Programa de interés --}}
                         <div>
                             <label class="block font-medium text-gray-700">Programa de interés</label>
                             <select 
                                 id="programa_interes" 
                                 name="programa_interes"
-                                class="w-full mt-1 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="w-full mt-1 border-gray-500 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                             >
                                 <option value="">Primero seleccione una facultad</option>
                             </select>
@@ -94,11 +81,14 @@
 
                         {{-- Botón de envío --}}
                         <div class="text-center mt-6">
+                            <button class="bg-gray-200 text-black font-semibold py-2 px-6 rounded-lg shadow-md">
+                                <a href="{{ url('/dashboard') }}">Volver</a>
+                            </button>
                             <button 
                                 type="submit"
-                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md"
+                                class="bg-uts-green hover:text-gray-400 text-white font-semibold py-2 px-6 rounded-lg shadow-md"
                             >
-                                Enviar Prerregistro
+                                Enviar Informcación
                             </button>
                         </div>
                     </form>
@@ -107,71 +97,38 @@
         </div>
     </div>
 
-    {{-- 
-        ================================================
-        SCRIPT: CARGA DINÁMICA DE CARRERAS POR FACULTAD
-        ================================================
-        
-        FUNCIONALIDAD:
-        Cuando el usuario selecciona una facultad, este script realiza
-        una petición AJAX para obtener las carreras asociadas.
-        
-        API ENDPOINT: /api/carreras/facultad/{id}
-        MÉTODO: GET
-        RESPUESTA ESPERADA: 
-        [
-            { "SNIES": "12345", "nombre": "Ingeniería de Sistemas" },
-            { "SNIES": "67890", "nombre": "Medicina" }
-        ]
-        
-        MANEJO DE ERRORES:
-        - Si la petición falla, muestra "Error al cargar carreras"
-        - Los errores se registran en la consola del navegador
-    --}}
     <script>
         // Obtener referencias a los elementos del DOM
-        const selectFacultad = document.getElementById('facultad');
+        const selectFacultad = document.getElementById('facultad_id');
         const selectCarreras = document.getElementById('programa_interes');
 
         // Escuchar cambios en el select de facultades
         selectFacultad.addEventListener('change', function() {
-            const facultadId = this.value;  // Obtener el ID de la facultad seleccionada
-            
-            // Mostrar mensaje de carga
+            const facultadId = this.value;
             selectCarreras.innerHTML = '<option value="">Cargando carreras...</option>';
 
-            // Si se seleccionó una facultad válida
             if (facultadId) {
-                // Realizar petición AJAX a la API
                 fetch(`/api/carreras/facultad/${facultadId}`)
                     .then(response => {
-                        // Verificar si la respuesta es exitosa
-                        if (!response.ok) {
-                            throw new Error('Error en la respuesta del servidor');
-                        }
+                        if (!response.ok) throw new Error('Error en la respuesta del servidor');
                         return response.json();
                     })
                     .then(carreras => {
-                        // Limpiar el select y agregar opción por defecto
                         selectCarreras.innerHTML = '<option value="">Seleccione una carrera</option>';
-                        
-                        // Agregar cada carrera como opción
                         carreras.forEach(carrera => {
                             const option = document.createElement('option');
-                            option.value = carrera.SNIES;        // Valor = código SNIES
-                            option.textContent = carrera.nombre;  // Texto visible = nombre
+                            option.value = carrera.SNIES;
+                            option.textContent = carrera.nombre;
                             selectCarreras.appendChild(option);
                         });
                     })
                     .catch(error => {
-                        // Manejo de errores
                         console.error('Error al cargar carreras:', error);
                         selectCarreras.innerHTML = '<option value="">Error al cargar carreras</option>';
                     });
             } else {
-                // Si no hay facultad seleccionada, resetear el select de carreras
                 selectCarreras.innerHTML = '<option value="">Primero seleccione una facultad</option>';
             }
         });
     </script>
-</x-app-layout>
+</x-guest-layout>
