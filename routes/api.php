@@ -12,7 +12,6 @@ Route::get('/carreras/facultad/{id}', function ($id) {
 });
 
 Route::apiResource('facultades', FacultadController::class);
-Route::apiResource('carreras', CarreraController::class);
 Route::apiResource('preregistros', PreregistroController::class);
 
 Route::get('/user', function (Request $request) {
