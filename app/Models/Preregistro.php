@@ -9,37 +9,38 @@ class Preregistro extends Model
 {
     use HasFactory;
 
-    /**
-     * Nombre de la tabla.
-     */
     protected $table = 'preregistros';
 
-    /**
-     * Campos que pueden asignarse masivamente.
-     */
     protected $fillable = [
+        'dni',
         'nombre_completo',
         'email',
         'telefono',
-        'programa_interes',
+        'facultad_id',
+        'carrera_id',
         'fecha_preregistro',
         'campana_marketing',
         'token_confirmacion',
         'confirmado',
     ];
 
-    /**
-     * Conversiones de tipo.
-     */
     protected $casts = [
         'fecha_preregistro' => 'date',
+        'confirmado' => 'boolean',
     ];
 
-    /**
-     * Relación: un preregistro pertenece a una carrera (por SNIES).
-     */
     public function carrera()
     {
-        return $this->belongsTo(Carrera::class, 'programa_interes', 'SNIES');
+        return $this->belongsToMany(Carrera::class, 'carrera_preregistro');
+    }
+
+    public function facultad()
+    {
+        return $this->belongsTo(Facultad::class, 'facultad_id', 'id');
+    }
+
+    public function scopeConfirmados($query)
+    {
+        return $query->where('confirmado', true);
     }
 }

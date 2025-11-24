@@ -13,19 +13,30 @@ return new class extends Migration
         {
             Schema::create('preregistros', function (Blueprint $table) {
                 $table->id();
+                $table->string('dni')->unique();
                 $table->string('nombre_completo');
-                $table->string('email')->unique();
-                $table->string('telefono')->nullable();
-                $table->string('programa_interes')->nullable();
-                $table->foreign('programa_interes')
-                    ->references('SNIES')
+                $table->string('email');
+                $table->string('telefono');
+
+                // Relacion con facultades
+                $table->unsignedBigInteger('facultad_id')->nullable();
+                $table->foreign('facultad_id')
+                    ->references('id')
+                    ->on('facultades')
+                    ->onDelete('set null');
+
+                //relacion con carreras
+                $table->unsignedBigInteger('carrera_id')->nullable();
+                $table->foreign('carrera_id')
+                    ->references('id')
                     ->on('carreras')
                     ->onDelete('set null');
+
                 $table->date('fecha_preregistro')->useCurrent();
                 $table->string('campana_marketing')->default('2026-1');
-                $table->timestamps();
                 $table->boolean('confirmado')->default(false);
                 $table->string('token_confirmacion', 60)->nullable();
+                $table->timestamps();
             });
         }
 
@@ -34,6 +45,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('preregistro');
+        Schema::dropIfExists('preregistros');
     }
 };

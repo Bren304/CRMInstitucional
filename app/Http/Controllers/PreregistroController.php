@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Preregistro;
 use Illuminate\Http\Request;
 use App\Models\Facultad;
+use App\Models\Carrera;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ConfirmarCorreoMail;
@@ -20,16 +21,24 @@ class PreregistroController extends Controller
     public function create()
     {
         $facultades = Facultad::all();
-        return view('preregistros.create', compact('facultades'));
+        $carreras = Carrera::all();
+
+        return view('preregistros.create', compact('facultades', 'carreras'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'dni' => 'required|string|unique:preregistros,dni',
             'nombre_completo' => 'required|string|max:255',
             'email' => 'required|email|unique:preregistros,email',
             'telefono' => 'nullable|string|max:20',
-            'programa_interes' => 'nullable|exists:carreras,SNIES',
+            'facultad_id' => 'required|exists:facultades,id',
+
+            // carreras seleccionadas: array de IDs
+            'carreras' => 'required|array',
+            'carreras.*' => 'exists:carreras,id',
+
             'campana_marketing' => 'nullable|string|max:50',
         ]);
 
@@ -60,13 +69,41 @@ class PreregistroController extends Controller
     public function update(Request $request, $id)
     {
         $preregistro = Preregistro::findOrFail($id);
-        $preregistro->update($request->all());
-        return response()->json($preregistro);
+
+        $validated = $request->validate([
+            'dni' => 'sometimes|required|string|unique:preregistros,dni,' . $id,
+            'nombre_completo' => 'sometimes|required|string|max:255',
+            'email' => 'sometimes|required|email|unique:preregistros,email,' . $id,
+            'telefono' => 'nullable|string|max:20',
+            'facultad_id' => 'sometimes|required|exists:facultades,id',
+
+            // carreras actualizadas
+            'carreras' => 'sometimes|array',
+            'carreras.*' => 'exists:carreras,id',
+
+            'campana_marketing' => 'nullable|string|max:50',
+        ]);
+
+        // Actualizar registro base
+        $preregistro->update($validated);
+
+        // Actualizacion tabla intermedia
+        if ($request->has('carreras')) {
+            $preregistro->carreras()->sync($validated['carreras']);
+        }
+
+        return response()->json($preregistro->load('carreras'));
     }
 
     public function destroy($id)
     {
-        Preregistro::destroy($id);
+        $preregistro = Preregistro::findOrFail($id);
+
+        // Limpiar tabla pivote
+        $preregistro->carreras()->detach();
+
+        $preregistro->delete();
+
         return response()->json(['message' => 'Preregistro eliminado correctamente']);
     }
 }
