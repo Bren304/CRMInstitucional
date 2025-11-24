@@ -22,8 +22,8 @@ class ConfirmarCorreoMail extends Mailable
 
     public function build()
     {
-        return $this->subject('Confirma tu correo')
-                    ->view('emails.confirmar-correo') // ✅ Usa vista normal
+        return $this->subject('Confirmación de correo')
+                    ->view('emails.confirmar-correo') // Usa vista normal
                     ->with([
                         'nombre' => $this->preregistro->nombre_completo,
                         'urlConfirmacion' => $this->urlConfirmacion,
@@ -31,9 +31,11 @@ class ConfirmarCorreoMail extends Mailable
 
         // Enviar el PDF correspondiente
         $pdfPath = null;
+        Log:info('Intentando seleccionar PDF');
         switch (strtolower(trim($this->preregistro->programa_interes))) {
-            case '101597':
-                $pdfPath = storage_path('app/public/programas/ingenieros.pdf');
+            case '101597': // Tecnología en Desarrollo de Sistemas Digitales
+                Log::info('Entró al case 101597 - Sistemas Digitales');
+                $pdfPath = storage_path('app/public/programas/finanzas.pdf');
                 break;
             case '11007':
                 $pdfPath = storage_path('app/public/programas/finanzas.pdf');
@@ -41,6 +43,7 @@ class ConfirmarCorreoMail extends Mailable
             // Agregar más casos según sea necesario
             default:
                 $pdfPath = null;
+                Log::info('No se reconoció el programa');
                 break;
         }
 
