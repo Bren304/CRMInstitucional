@@ -5,6 +5,7 @@ use App\Http\Controllers\MassEmailController;
 use App\Http\Controllers\FacultadController;
 use App\Http\Controllers\CarreraController;
 use App\Http\Controllers\PreregistroController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\PreregistroController as AdminPreregistroController;
 use App\Http\Controllers\Admin\ProspectoController;
 
@@ -29,6 +30,14 @@ Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarC
 Route::resource('facultades', FacultadController::class);
 Route::resource('carreras', CarreraController::class);
 
+// Rutas específicas para la gestión de carreras
+Route::get('/carreras', [CarreraController::class, 'index'])->name('carreras.index');
+Route::get('/carreras/crear', [CarreraController::class, 'create'])->name('carreras.create');
+Route::post('/carreras', [CarreraController::class, 'store'])->name('carreras.store');
+Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('carreras.update');
+Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carreras.update');
+Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -38,7 +47,5 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
