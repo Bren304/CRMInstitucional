@@ -18,7 +18,7 @@ class PreregistroController extends Controller
         return view('admin.preregistros.index', compact('preregistros'));
     }
 
-   public function enviarCorreos(Request $request)
+    public function enviarCorreos(Request $request)
     {
         // Solo obtener los preregistros que NO han confirmado su correo
         $preregistros = Preregistro::whereNull('confirmado')
@@ -58,15 +58,20 @@ class PreregistroController extends Controller
         $preregistro = Preregistro::where('token_confirmacion', $token)->firstOrFail();
 
         // Crear el prospecto copiando los datos del preregistro
-        Prospecto::create([
-            'nombre_completo' => $preregistro->nombre_completo,
-            'email' => $preregistro->email,
-            'telefono' => $preregistro->telefono,
-            'programa_interes' => $preregistro->programa_interes,
-            'fecha_preregistro' => $preregistro->fecha_preregistro,
-            'campana_marketing' => $preregistro->campana_marketing,
-            'estado' => 'Nuevo',
-        ]);
+        try{
+            Prospecto::create([
+                'nombre_completo' => $preregistro->nombre_completo,
+                'email' => $preregistro->email,
+                'telefono' => $preregistro->telefono,
+                'facultad' => $preregistro->facultad_id,
+                'programa_interes' => $preregistro->programa_interes,
+                'fecha_preregistro' => $preregistro->fecha_preregistro,
+                'campana_marketing' => $preregistro->campana_marketing,
+                'estado' => 'Nuevo',
+            ]);
+        } catch (\Exception $e){
+            \Log::error("Error creando prospecto para {$preregistro->email}: " . $e->getMessage());
+        }
 
         // Marcamos el preregistro como confirmado
         $preregistro->update(['confirmado' => true]);
