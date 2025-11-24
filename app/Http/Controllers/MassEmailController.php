@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Prospecto;
+use App\Models\Facultad;
+use App\Models\Carrera;
 use App\Models\MassEmail;
 use App\Mail\MassEmailNotification;
 use Illuminate\Support\Facades\Mail;
@@ -12,8 +15,13 @@ class MassEmailController extends Controller
 {
     public function index()
     {
-        $emails = MassEmail::latest()->get(); // historial
-        return view('mass_email.index', compact('emails'));
+        $emails = MassEmail::latest()->get();
+
+        // Filtro por facultades y programas
+        $facultades = Facultad::select('id', 'nombre')->orderBy('nombre')->get();
+        $programas = Carrera::select('SNIES', 'nombre', 'facultad_id')->orderBy('nombre')->get();
+
+        return view('mass_email.index', compact('emails', 'facultades', 'programas'));
     }
 
     public function store(Request $request)
@@ -22,6 +30,7 @@ class MassEmailController extends Controller
             'asunto' => 'required|string|max:255',
             'cuerpo' => 'required|string',
             'archivo' => 'nullable|file|max:10240', // 10 MB
+            'destinatario_tipo' => 'required|string|in:usuarios,prospectos', // NUEVO
         ]);
 
         // Guardar archivo si existe
@@ -31,22 +40,34 @@ class MassEmailController extends Controller
             $archivoPath = $request->file('archivo')->storeAs('attachments', $nombreArchivo);
         }
 
-        // Obtener usuarios
-        $usuarios = User::whereNotNull('email')->pluck('email')->toArray();
+        // NUEVO: Obtener lista de destinatarios
+        if ($request->destinatario_tipo === 'usuarios') {
+            $correos = User::whereNotNull('email')->pluck('email')->toArray();
+        } else {
+            $query = Prospecto::query()->whereNotNull('email');
 
-        // Registrar en la BD
+            if ($request->filled('facultad')) {
+                $query->where('facultad', $request->facultad);
+            }
+            if ($request->filled('programa_interes')) {
+                $query->where('programa_interes', $request->programa_interes);
+            }
+
+            $correos = $query->pluck('email')->toArray();
+        }
+
+        // Registrar envío
         $registro = MassEmail::create([
             'asunto' => $request->asunto,
             'cuerpo' => $request->cuerpo,
             'archivo' => $archivoPath,
-            'destinatarios' => count($usuarios),
+            'destinatarios' => count($correos),
             'estado' => 'pendiente',
         ]);
 
         try {
-            // Envío en BCC (más rápido, un solo correo)
             Mail::to('no-reply@crm.com')
-                ->bcc($usuarios)
+                ->bcc($correos)
                 ->send(new MassEmailNotification([
                     'asunto' => $request->asunto,
                     'cuerpo' => $request->cuerpo,
@@ -54,7 +75,7 @@ class MassEmailController extends Controller
 
             $registro->update(['estado' => 'enviado']);
 
-            return back()->with('success', 'Correo masivo enviado correctamente a ' . count($usuarios) . ' usuarios.');
+            return back()->with('success', 'Correo enviado correctamente a ' . count($correos) . ' destinatarios.');
         } catch (\Exception $e) {
             $registro->update(['estado' => 'fallido']);
             return back()->with('error', 'Error al enviar: ' . $e->getMessage());
