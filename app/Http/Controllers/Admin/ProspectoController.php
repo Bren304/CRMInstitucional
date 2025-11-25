@@ -23,8 +23,16 @@ class ProspectoController extends Controller
         ]);
 
         $prospecto = Prospecto::findOrFail($id);
+        $estadoAnterior = $prospecto->estado_seguimiento;
+        $estadoNuevo = $request->estado_seguimiento;
+
         $prospecto->estado_seguimiento = $request->estado_seguimiento;
         $prospecto->save();
+
+        $prospecto->registrarHistorial(
+            "El estado de seguimiento cambió de '$estadoAnterior' a '$estadoNuevo'.",
+            'actualizacion_estado'
+        );
 
         return redirect()->back()->with('success', 'El estado del prospecto fue actualizado correctamente.');
     }
@@ -59,16 +67,67 @@ class ProspectoController extends Controller
             'carreras.*' => 'exists:carreras,id',
         ]);
 
-        // Actualizar prospecto
+        $original = $prospecto->replicate();
+
         $prospecto->update($validated);
 
-        // Actualizar relaciones many-to-many
-        $prospecto->carreras()->sync($request->carreras);
+        $originalCarreras = $prospecto->carreras->pluck('id')->toArray();
+        $nuevasCarreras = $request->carreras;
+
+        $prospecto->carreras()->sync($nuevasCarreras);
+
+        // Cambio nombre
+        if ($original->nombre_completo !== $prospecto->nombre_completo) {
+            $prospecto->registrarHistorial(
+                "Se actualizó el nombre de '{$original->nombre_completo}' a '{$prospecto->nombre_completo}'.",
+                "actualizacion",
+            );
+        }
+
+        // Cambio email
+        if ($original->email !== $prospecto->email) {
+            $prospecto->registrarHistorial(
+                "Se cambió el correo de '{$original->email}' a '{$prospecto->email}'.",
+                "actualizacion",
+            );
+        }
+
+        // Cambio telefono
+        if ($original->telefono !== $prospecto->telefono) {
+            $prospecto->registrarHistorial(
+                "Se actualizó el teléfono de '{$original->telefono}' a '{$prospecto->telefono}'.",
+                "actualizacion",
+            );
+        }
+
+        // Cambio facultad
+        if ($original->facultad_id !== $prospecto->facultad_id) {
+            $prospecto->registrarHistorial(
+                "Se cambió la facultad seleccionada.",
+                "actualizacion",
+            );
+        }
+
+        // Cambio estado de seguimiento
+        if ($original->estado_seguimiento !== $prospecto->estado_seguimiento) {
+            $prospecto->registrarHistorial(
+                "Se cambió el estado de seguimiento de '{$original->estado_seguimiento}' a '{$prospecto->estado_seguimiento}'.",
+                "estado",
+            );
+        }
+
+        // Cambio carreras de interes
+        if ($originalCarreras != $nuevasCarreras) {
+            $prospecto->registrarHistorial("Se actualizaron las carreras de interés.",
+            "actualizacion",
+            );
+        }
 
         return redirect()
             ->route('admin.prospectos.index')
             ->with('success', 'Prospecto actualizado correctamente.');
     }
+
 
     public function marcarPerdido($id)
     {
@@ -80,5 +139,12 @@ class ProspectoController extends Controller
 
         return redirect()->back()
             ->with('success', 'El prospecto fue marcado como perdido.');
+    }
+
+    public function show(Prospecto $prospecto)
+    {
+        $prospecto->load('historial.user');
+
+        return view('admin.prospectos.historial', compact('prospecto'));
     }
 }

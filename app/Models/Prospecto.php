@@ -29,4 +29,19 @@ class Prospecto extends Model
     {
         return $this->belongsToMany(Carrera::class, 'carrera_prospecto');
     }
+
+    // Función reutilizable del sistema
+    public function registrarHistorial($descripcion, $tipo)
+    {
+        $this->historial()->create([
+            'descripcion' => $descripcion,
+            'tipo' => $tipo,
+            'user_id' => auth()->id(),
+        ]);
+    }
+
+    public function historial()
+    {
+        return $this->hasMany(ProspectoHistorial::class);
+    }
 }

@@ -1,13 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MassEmailController;
-use App\Http\Controllers\FacultadController;
-use App\Http\Controllers\CarreraController;
-use App\Http\Controllers\PreregistroController;
-use App\Http\Controllers\DashboardController;
+
 use App\Http\Controllers\Admin\PreregistroController as AdminPreregistroController;
 use App\Http\Controllers\Admin\ProspectoController;
+use App\Http\Controllers\Admin\ProspectoHistorialController;
+use App\Http\Controllers\CarreraController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FacultadController;
+use App\Http\Controllers\MassEmailController;
+use App\Http\Controllers\PreregistroController;
 
 Route::resource('preregistros', PreregistroController::class)->only([
     'create', 'store'
@@ -29,6 +31,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/prospectos/{id}/estado', [ProspectoController::class, 'actualizarEstadoSeguimiento'])->name('prospectos.actualizarEstadoSeguimiento');
     Route::put('/prospectos/{id}/update', [ProspectoController::class, 'update'])->name('prospectos.update');
 
+    // Historial de Prospectos
+    Route::post('prospectos/{prospecto}/historial', [ProspectoHistorialController::class, 'store'])->name('prospectos.historial.store');
+    Route::get('prospectos/{prospecto}', [ProspectoController::class, 'show'])->name('prospectos.show');
+
 });
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
@@ -43,7 +49,6 @@ Route::post('/carreras', [CarreraController::class, 'store'])->name('carreras.st
 Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('carreras.edit');
 Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carreras.update');
 Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
-
 
 Route::get('/', function () {
     return view('welcome');

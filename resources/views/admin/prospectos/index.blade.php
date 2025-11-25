@@ -139,7 +139,10 @@
                                             </span>
                                         </div>
                                         <div class="ml-3">
-                                            <p class="font-medium text-gray-900">{{ $prospecto->nombre_completo }}</p>
+                                            <a href="{{ route('admin.prospectos.show', $prospecto) }}"
+                                                class="text-blue-600 underline font-semibold">
+                                                    {{ $prospecto->nombre_completo }}
+                                            </a>
                                         </div>
                                     </div>
                                 </td>
