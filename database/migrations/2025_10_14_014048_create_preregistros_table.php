@@ -15,22 +15,11 @@ return new class extends Migration
                 $table->id();
                 $table->string('dni')->unique();
                 $table->string('nombre_completo');
-                $table->string('email');
+                $table->string('email')->unique();
                 $table->string('telefono');
 
                 // Relacion con facultades
-                $table->unsignedBigInteger('facultad_id')->nullable();
-                $table->foreign('facultad_id')
-                    ->references('id')
-                    ->on('facultades')
-                    ->onDelete('set null');
-
-                //relacion con carreras
-                $table->unsignedBigInteger('carrera_id')->nullable();
-                $table->foreign('carrera_id')
-                    ->references('id')
-                    ->on('carreras')
-                    ->onDelete('set null');
+                $table->foreignId('facultad_id')->constrained('facultades')->onDelete('cascade');
 
                 $table->date('fecha_preregistro')->useCurrent();
                 $table->string('campana_marketing')->default('2026-1');
