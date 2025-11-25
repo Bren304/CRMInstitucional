@@ -16,13 +16,19 @@ Route::resource('preregistros', PreregistroController::class)->only([
 Route::get('/mass-email', [MassEmailController::class, 'index'])->name('mass_email.index');
 Route::post('/mass-email', [MassEmailController::class, 'store'])->name('mass_email.store');
 
+// Gestión administrativa
 Route::prefix('admin')->name('admin.')->group(function () {
     //Preregistros
     Route::get('/preregistros', [AdminPreregistroController::class, 'index'])->name('preregistros.index');
     Route::post('/preregistros/enviar', [AdminPreregistroController::class, 'enviarCorreos'])->name('preregistros.enviar');
+
     //Prospectos
     Route::get('/prospectos', [ProspectoController::class, 'index'])->name('prospectos.index');
-    Route::put('/prospectos/{id}/estado', [ProspectoController::class, 'actualizarEstado'])->name('prospectos.actualizarEstado');
+    Route::get('/prospectos/{id}/editar', [ProspectoController::class, 'edit'])->name('prospectos.edit');
+    Route::put('/prospectos/{id}/perdido', [ProspectoController::class, 'marcarperdido'])->name('prospectos.perdido');
+    Route::put('/prospectos/{id}/estado', [ProspectoController::class, 'actualizarEstadoSeguimiento'])->name('prospectos.actualizarEstadoSeguimiento');
+    Route::put('/prospectos/{id}/update', [ProspectoController::class, 'update'])->name('prospectos.update');
+
 });
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
@@ -34,9 +40,10 @@ Route::resource('carreras', CarreraController::class);
 Route::get('/carreras', [CarreraController::class, 'index'])->name('carreras.index');
 Route::get('/carreras/crear', [CarreraController::class, 'create'])->name('carreras.create');
 Route::post('/carreras', [CarreraController::class, 'store'])->name('carreras.store');
-Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('carreras.update');
+Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('carreras.edit');
 Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carreras.update');
 Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
+
 
 Route::get('/', function () {
     return view('welcome');

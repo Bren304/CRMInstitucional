@@ -8,8 +8,8 @@ use App\Http\Controllers\PreregistroController;
 use App\Models\Carrera;
 
 Route::get('/carreras/facultad/{id}', function ($id) {
-    return Carrera::where('facultad_id', $id)->get(['SNIES', 'nombre']);
-});
+    return Carrera::where('facultad_id', $id)->get(['id', 'nombre']);
+}); 
 
 Route::apiResource('facultades', FacultadController::class);
 Route::apiResource('preregistros', PreregistroController::class);
