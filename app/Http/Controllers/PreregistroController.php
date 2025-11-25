@@ -14,7 +14,7 @@ class PreregistroController extends Controller
 {
     public function index()
     {
-        $preregistros = Preregistro::with('carrera')->get();
+        $preregistros = Preregistro::with('carreras')->get();
         return response()->json($preregistros);
     }
 
@@ -35,19 +35,26 @@ class PreregistroController extends Controller
             'telefono' => 'nullable|string|max:20',
             'facultad_id' => 'required|exists:facultades,id',
 
-            // carreras seleccionadas: array de IDs
+            // carreras seleccionadas
             'carreras' => 'required|array',
             'carreras.*' => 'exists:carreras,id',
 
             'campana_marketing' => 'nullable|string|max:50',
         ]);
 
-        // Generar token de confirmación único
+        // Extraer carreras y removerlas del array
+        $carreras = $validated['carreras'];
+        unset($validated['carreras']);
+
+        // Token y campos automáticos
         $validated['token_confirmacion'] = Str::random(60);
         $validated['confirmado'] = false;
 
-        // Crear el prerregistro
+        // Crear el preregistro
         $preregistro = Preregistro::create($validated);
+
+        // Guardar relación muchos-a-muchos
+        $preregistro->carreras()->sync($carreras);
 
         // Enviar correo de confirmación
         try {
@@ -62,7 +69,7 @@ class PreregistroController extends Controller
 
     public function show($id)
     {
-        $preregistro = Preregistro::with('carrera')->findOrFail($id);
+        $preregistro = Preregistro::with('carreras')->findOrFail($id);
         return response()->json($preregistro);
     }
 
@@ -77,19 +84,24 @@ class PreregistroController extends Controller
             'telefono' => 'nullable|string|max:20',
             'facultad_id' => 'sometimes|required|exists:facultades,id',
 
-            // carreras actualizadas
             'carreras' => 'sometimes|array',
             'carreras.*' => 'exists:carreras,id',
 
             'campana_marketing' => 'nullable|string|max:50',
         ]);
 
-        // Actualizar registro base
+        // Extraer carreras si vienen
+        if ($request->has('carreras')) {
+            $carreras = $validated['carreras'];
+            unset($validated['carreras']);
+        }
+
+        // Actualizar datos base
         $preregistro->update($validated);
 
-        // Actualizacion tabla intermedia
-        if ($request->has('carreras')) {
-            $preregistro->carreras()->sync($validated['carreras']);
+        // Actualizar tabla pivote
+        if (isset($carreras)) {
+            $preregistro->carreras()->sync($carreras);
         }
 
         return response()->json($preregistro->load('carreras'));
@@ -99,7 +111,7 @@ class PreregistroController extends Controller
     {
         $preregistro = Preregistro::findOrFail($id);
 
-        // Limpiar tabla pivote
+        // Limpiar tabla pivote antes de borrar
         $preregistro->carreras()->detach();
 
         $preregistro->delete();
