@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Models\Prospecto;
 use App\Models\Facultad;
 use App\Models\Carrera;
@@ -17,11 +16,11 @@ class MassEmailController extends Controller
     {
         $emails = MassEmail::latest()->get();
 
-        // Filtro por facultades y programas
+        // Filtros
         $facultades = Facultad::select('id', 'nombre')->orderBy('nombre')->get();
-        $programas = Carrera::select('id', 'nombre', 'facultad_id')->orderBy('nombre')->get();
+        $carreras   = Carrera::select('id', 'nombre', 'facultad_id')->orderBy('nombre')->get();
 
-        return view('mass_email.index', compact('emails', 'facultades', 'programas'));
+        return view('mass_email.index', compact('emails', 'facultades', 'carreras'));
     }
 
     public function store(Request $request)
@@ -30,31 +29,34 @@ class MassEmailController extends Controller
             'asunto' => 'required|string|max:255',
             'cuerpo' => 'required|string',
             'archivo' => 'nullable|file|max:10240', // 10 MB
-            'destinatario_tipo' => 'required|string|in:usuarios,prospectos', // NUEVO
         ]);
 
         // Guardar archivo si existe
         $archivoPath = null;
         if ($request->hasFile('archivo')) {
-            $nombreArchivo = $request->file('archivo')->getClientOriginalName();
+            $nombreArchivo = time() . '_' . $request->file('archivo')->getClientOriginalName();
             $archivoPath = $request->file('archivo')->storeAs('attachments', $nombreArchivo);
         }
 
-        // NUEVO: Obtener lista de destinatarios
-        if ($request->destinatario_tipo === 'usuarios') {
-            $correos = User::whereNotNull('email')->pluck('email')->toArray();
-        } else {
-            $query = Prospecto::query()->whereNotNull('email');
+        // Filtro de correos
+        $query = Prospecto::query()->whereNotNull('email');
 
-            if ($request->filled('facultad')) {
-                $query->where('facultad', $request->facultad);
-            }
-            if ($request->filled('programa_interes')) {
-                $query->where('programa_interes', $request->programa_interes);
-            }
-
-            $correos = $query->pluck('email')->toArray();
+        // Filtrar por facultad
+        if ($request->filled('facultad')) {
+            $query->whereHas('carreras', function ($q) use ($request) {
+                $q->where('facultad_id', $request->facultad);
+            });
         }
+
+        // Filtrar por carrera
+        if ($request->filled('programa_interes')) {
+            $query->whereHas('carreras', function ($q) use ($request) {
+                $q->where('carreras.id', $request->programa_interes);
+            });
+        }
+
+        // Obtener los correos finales
+        $correos = $query->pluck('email')->unique()->toArray();
 
         // Registrar envío
         $registro = MassEmail::create([
@@ -66,6 +68,7 @@ class MassEmailController extends Controller
         ]);
 
         try {
+            // Enviar como BCC
             Mail::to('no-reply@crm.com')
                 ->bcc($correos)
                 ->send(new MassEmailNotification([
@@ -75,7 +78,20 @@ class MassEmailController extends Controller
 
             $registro->update(['estado' => 'enviado']);
 
-            return back()->with('success', 'Correo enviado correctamente a ' . count($correos) . ' destinatarios.');
+            // Registrar en el historial de prospectos
+            $prospectosFiltrados = $query->get();  
+
+            foreach ($prospectosFiltrados as $prospecto) {
+                \App\Models\ProspectoHistorial::create([
+                    'prospecto_id' => $prospecto->id,
+                    'tipo' => 'correo',
+                    'descripcion' => 'Se envió el correo masivo con el asunto: "' . $request->asunto . '"',
+                    'user_id' => auth()->id(),
+                    'created_at' => now(),
+                ]);
+            }
+
+            return back()->with('success', 'Correo enviado a ' . count($correos) . ' prospectos.');
         } catch (\Exception $e) {
             $registro->update(['estado' => 'fallido']);
             return back()->with('error', 'Error al enviar: ' . $e->getMessage());
