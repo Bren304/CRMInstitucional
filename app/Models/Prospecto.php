@@ -10,38 +10,23 @@ class Prospecto extends Model
     use HasFactory;
 
     protected $fillable = [
+        'dni',
         'nombre_completo',
         'email',
         'telefono',
-        'facultad',
-        'programa_interes',
-        'fecha_preregistro',
+        'facultad_id',
         'campana_marketing',
         'estado_seguimiento',
-        'preregistro_id',
+        'activo',
     ];
 
-    /**
-     * Relación con Preregistro original
-     */
-    public function preregistro()
-    {
-        return $this->belongsTo(Preregistro::class);
-    }
-
-    /**
-     * Relación: un prospecto pertenece a una facultad.
-     */
     public function facultad()
     {
         return $this->belongsTo(Facultad::class, 'facultad_id', 'id');
     }
 
-    /**
-     * Relación: un prospecto pertenece a una carrera.
-     */
-    public function carrera()
+    public function carreras()
     {
-        return $this->belongsTo(Carrera::class, 'programa_interes', 'SNIES');
+        return $this->belongsToMany(Carrera::class, 'carrera_prospecto');
     }
 }

@@ -17,7 +17,6 @@ class Preregistro extends Model
         'email',
         'telefono',
         'facultad_id',
-        'carrera_id',
         'fecha_preregistro',
         'campana_marketing',
         'token_confirmacion',
@@ -29,7 +28,7 @@ class Preregistro extends Model
         'confirmado' => 'boolean',
     ];
 
-    public function carrera()
+    public function carreras()
     {
         return $this->belongsToMany(Carrera::class, 'carrera_preregistro');
     }
