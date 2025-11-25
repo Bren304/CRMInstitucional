@@ -19,7 +19,7 @@ class MassEmailController extends Controller
 
         // Filtro por facultades y programas
         $facultades = Facultad::select('id', 'nombre')->orderBy('nombre')->get();
-        $programas = Carrera::select('SNIES', 'nombre', 'facultad_id')->orderBy('nombre')->get();
+        $programas = Carrera::select('id', 'nombre', 'facultad_id')->orderBy('nombre')->get();
 
         return view('mass_email.index', compact('emails', 'facultades', 'programas'));
     }
