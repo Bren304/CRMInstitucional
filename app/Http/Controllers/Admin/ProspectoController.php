@@ -31,7 +31,7 @@ class ProspectoController extends Controller
 
         $prospecto->registrarHistorial(
             "El estado de seguimiento cambió de '$estadoAnterior' a '$estadoNuevo'.",
-            'actualizacion_estado'
+            'estado'
         );
 
         return redirect()->back()->with('success', 'El estado del prospecto fue actualizado correctamente.');
