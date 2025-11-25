@@ -49,33 +49,61 @@ class PreregistroController extends Controller
         return redirect()->back()->with('success', "Se enviaron {$enviados} correos de confirmación a usuarios pendientes.");
     }
 
-
-    /**
-     * Confirmación desde el enlace del correo
-     */
+    // Confirmar con enlace en correo
     public function confirmarCorreo($token)
     {
         $preregistro = Preregistro::where('token_confirmacion', $token)->firstOrFail();
 
-        // Crear el prospecto copiando los datos del preregistro
-        try{
-            Prospecto::create([
+        if (!$preregistro) {
+            return view('confirmacion-error', [
+                'mensaje' => 'El enlace de confirmación no es válido o ya ha sido usado.'
+            ]);
+        }
+
+        // Evitar duplicados
+        if (Prospecto::where('email', $preregistro->email)->exists()) {
+            return view('confirmacion-error', [
+                'mensaje' => 'Este correo ya fue confirmado anteriormente.'
+            ]);
+        }
+
+        try {
+            // Crear prospecto y GUARDARLO EN VARIABLE
+            $prospecto = Prospecto::create([
+                'dni' => $preregistro->dni,
                 'nombre_completo' => $preregistro->nombre_completo,
                 'email' => $preregistro->email,
                 'telefono' => $preregistro->telefono,
-                'facultad' => $preregistro->facultad_id,
-                'programa_interes' => $preregistro->programa_interes,
-                'fecha_preregistro' => $preregistro->fecha_preregistro,
+                'facultad_id' => $preregistro->facultad_id,
                 'campana_marketing' => $preregistro->campana_marketing,
-                'estado' => 'Nuevo',
+                'estado_seguimiento' => 'Nuevo',
+                'estado' => true,
             ]);
-        } catch (\Exception $e){
-            \Log::error("Error creando prospecto para {$preregistro->email}: " . $e->getMessage());
+
+            // Copiar carreras many-to-many
+            if ($preregistro->carreras()->count()) {
+                $prospecto->carreras()->sync(
+                    $preregistro->carreras->pluck('id')->toArray()
+                );
+            }
+
+            // Marcar como confirmado
+            $preregistro->update([
+                'confirmado' => true,
+                'token_confirmacion' => null
+            ]);
+
+            return view('confirmacion-exitosa', [
+                'nombre' => $preregistro->nombre_completo
+            ]);
+
+        } catch (\Exception $e) {
+
+            \Log::error("Error en confirmación: ".$e->getMessage());
+
+            return view('confirmacion-error', [
+                'mensaje' => 'Ocurrió un problema al confirmar tu correo. Inténtalo más tarde.'
+            ]);
         }
-
-        // Marcamos el preregistro como confirmado
-        $preregistro->update(['confirmado' => true]);
-
-        return view('confirmacion-exitosa');
     }
 }
