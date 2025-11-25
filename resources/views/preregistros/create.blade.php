@@ -1,5 +1,4 @@
 <x-guest-layout>
-    {{-- <link rel="stylesheet" href="{{ asset('css/preregistro.css') }}"> --}}
 
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -14,7 +13,7 @@
                     <form action="{{ route('preregistros.store') }}" method="POST" class="space-y-4">
                         @csrf
 
-                        {{-- Campo: Nombre completo --}}
+                        {{-- Nombre --}}
                         <div>
                             <label class="block font-medium text-gray-700">Nombre completo</label>
                             <input 
@@ -26,7 +25,19 @@
                             />
                         </div>
 
-                        {{-- Campo: Correo electrónico --}}
+                        {{-- DNI --}}
+                        <div>
+                            <label class="block font-medium text-gray-700">Cédula o DNI</label>
+                            <input
+                                type="text"
+                                name="dni"
+                                required
+                                placeholder="Ej: 123456789"
+                                class="w-full mt-1 border-gray-300 rounded-lg shadow-sm focus:border-uts-green focus:ring-uts-green"
+                            />
+                        </div>
+
+                        {{-- Correo --}}
                         <div>
                             <label class="block font-medium text-gray-700">Correo electrónico</label>
                             <input 
@@ -45,13 +56,14 @@
                                 type="tel" 
                                 name="telefono"
                                 placeholder="Ej: 3104567890"
+                                required
                                 pattern="[0-9]{7,10}"
                                 class="w-full mt-1 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                             />
                             <small class="text-gray-500">Ingrese un número de 7 a 10 dígitos (solo números).</small>
                         </div>
 
-                        {{-- Campo: Facultad --}}
+                        {{-- Facultad --}}
                         <div>
                             <label class="block font-medium text-gray-700">Facultad</label>
                             <select 
@@ -67,28 +79,27 @@
                             </select>
                         </div>
 
-                        {{-- Campo: Programa de interés --}}
+                        {{-- Carreras dinámicas como checkboxes --}}
                         <div>
-                            <label class="block font-medium text-gray-700">Programa de interés</label>
-                            <select 
-                                id="programa_interes" 
-                                name="programa_interes"
-                                class="w-full mt-1 border-gray-500 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                            >
-                                <option value="">Primero seleccione una facultad</option>
-                            </select>
+                            <label class="block font-medium text-gray-700">Programas de interés</label>
+
+                            <div id="lista-carreras" class="mt-2 p-3 border border-gray-300 rounded-lg bg-gray-50">
+                                <p class="text-gray-600 text-sm">Seleccione una facultad para ver las carreras</p>
+                            </div>
                         </div>
 
-                        {{-- Botón de envío --}}
+                        {{-- Botones --}}
                         <div class="text-center mt-6">
-                            <button class="bg-gray-200 text-black font-semibold py-2 px-6 rounded-lg shadow-md">
-                                <a href="{{ url('/dashboard') }}">Volver</a>
-                            </button>
+                            <a href="{{ url('/dashboard') }}">
+                                <button type="button" class="bg-gray-200 text-black font-semibold py-2 px-6 rounded-lg shadow-md">
+                                    Volver
+                                </button>
+                            </a>
                             <button 
                                 type="submit"
                                 class="bg-uts-green hover:text-gray-400 text-white font-semibold py-2 px-6 rounded-lg shadow-md"
                             >
-                                Enviar Informcación
+                                Enviar Información
                             </button>
                         </div>
                     </form>
@@ -97,37 +108,52 @@
         </div>
     </div>
 
+    {{-- Script para cargar carreras dinámicamente --}}
     <script>
-        // Obtener referencias a los elementos del DOM
         const selectFacultad = document.getElementById('facultad_id');
-        const selectCarreras = document.getElementById('programa_interes');
+        const listaCarreras = document.getElementById('lista-carreras');
 
-        // Escuchar cambios en el select de facultades
-        selectFacultad.addEventListener('change', function() {
+        selectFacultad.addEventListener('change', function () {
             const facultadId = this.value;
-            selectCarreras.innerHTML = '<option value="">Cargando carreras...</option>';
+
+            listaCarreras.innerHTML = '<p class="text-gray-600 text-sm">Cargando carreras...</p>';
 
             if (facultadId) {
                 fetch(`/api/carreras/facultad/${facultadId}`)
                     .then(response => {
-                        if (!response.ok) throw new Error('Error en la respuesta del servidor');
+                        if (!response.ok) throw new Error('Error al obtener carreras');
                         return response.json();
                     })
                     .then(carreras => {
-                        selectCarreras.innerHTML = '<option value="">Seleccione una carrera</option>';
+                        if (!carreras.length) {
+                            listaCarreras.innerHTML = '<p class="text-gray-600 text-sm">No hay carreras disponibles para esta facultad.</p>';
+                            return;
+                        }
+
+                        listaCarreras.innerHTML = '';
+
                         carreras.forEach(carrera => {
-                            const option = document.createElement('option');
-                            option.value = carrera.SNIES;
-                            option.textContent = carrera.nombre;
-                            selectCarreras.appendChild(option);
+                            const wrapper = document.createElement('div');
+                            wrapper.classList.add('flex', 'items-center', 'space-x-2', 'py-1');
+
+                            wrapper.innerHTML = `
+                                <input 
+                                    type="checkbox" 
+                                    name="carreras[]" 
+                                    value="${carrera.id}"
+                                    class="rounded text-indigo-600 border-gray-300 focus:ring-indigo-500"
+                                >
+                                <label class="text-gray-700">${carrera.nombre}</label>
+                            `;
+
+                            listaCarreras.appendChild(wrapper);
                         });
                     })
-                    .catch(error => {
-                        console.error('Error al cargar carreras:', error);
-                        selectCarreras.innerHTML = '<option value="">Error al cargar carreras</option>';
+                    .catch(() => {
+                        listaCarreras.innerHTML = '<p class="text-red-500 text-sm">Error al cargar carreras.</p>';
                     });
             } else {
-                selectCarreras.innerHTML = '<option value="">Primero seleccione una facultad</option>';
+                listaCarreras.innerHTML = '<p class="text-gray-600 text-sm">Seleccione una facultad para ver las carreras</p>';
             }
         });
     </script>
