@@ -34,7 +34,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Historial de Prospectos
     Route::post('prospectos/{prospecto}/historial', [ProspectoHistorialController::class, 'store'])->name('prospectos.historial.store');
     Route::get('prospectos/{prospecto}', [ProspectoController::class, 'show'])->name('prospectos.show');
-
 });
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
@@ -49,6 +48,20 @@ Route::post('/carreras', [CarreraController::class, 'store'])->name('carreras.st
 Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('carreras.edit');
 Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carreras.update');
 Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
+
+// Acceder al archivo JSON de estudiantes
+Route::get('/estudiantes-json', function () {
+    $path = storage_path('app/estudiantes.json');
+
+    if (!file_exists($path)) {
+        abort(404, "Archivo no encontrado");
+    }
+
+    $data = json_decode(file_get_contents($path), true);
+
+    return response()->json($data);
+});
+
 
 Route::get('/', function () {
     return view('welcome');

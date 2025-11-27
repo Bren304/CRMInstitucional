@@ -25,7 +25,7 @@ return new class extends Migration
                 ->nullOnDelete();
             
             $table->string('campana_marketing')->nullable();
-            $table->enum('estado_seguimiento', ['Nuevo', 'Contactado', 'Interesado', 'Después', 'Confirmado', 'Perdido', 'Cancelado'])->default('Nuevo');
+            $table->enum('estado_seguimiento', ['Nuevo', 'Interesado', 'Después', 'Confirmado', 'Perdido', 'Cancelado'])->default('Nuevo');
             $table->boolean('estado')->default(true);
             $table->timestamps();
         });
