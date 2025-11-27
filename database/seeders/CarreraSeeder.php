@@ -223,7 +223,7 @@ class CarreraSeeder extends Seeder
             'modalidad' => 'Presencial',
             'duracion' => 6,
             'creditos' => 108,
-            'facultad_id' => 1,
+            'facultad_id' => 2,
         ]);
 
         Carrera::create([
@@ -259,19 +259,7 @@ class CarreraSeeder extends Seeder
             'facultad_id' => 2,
         ]);
 
-        Carrera::create([
-            'SNIES' => '',
-            'nombre' => '',
-            'descripcion' => '',
-            'nivel' => 'Tecnología',
-            'modalidad' => 'Presencial',
-            'duracion' => ,
-            'creditos' => ,
-            'facultad_id' => 2,
-        ]);
-
         // Pregrados
-
         Carrera::create([
             'SNIES' => '53390',
             'nombre' => 'Ingeniería Electrónica',
@@ -280,7 +268,7 @@ class CarreraSeeder extends Seeder
             'modalidad' => 'Presencial',
             'duracion' => 4,
             'creditos' => 173,
-            'facultad_id' => 1,
+            'facultad_id' => 2,
         ]);
 
         Carrera::create([
@@ -291,7 +279,7 @@ class CarreraSeeder extends Seeder
             'modalidad' => 'Presencial',
             'duracion' => 4,
             'creditos' => 170,
-            'facultad_id' => 1,
+            'facultad_id' => 2,
         ]);
 
         Carrera::create([
@@ -335,7 +323,7 @@ class CarreraSeeder extends Seeder
             'modalidad' => 'Presencial',
             'duracion' => 4,
             'creditos' => 180,
-            'facultad_id' => 1,
+            'facultad_id' => 2,
         ]);
 
         Carrera::create([
