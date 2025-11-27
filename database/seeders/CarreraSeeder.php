@@ -10,7 +10,7 @@ class CarreraSeeder extends Seeder
 {
     public function run(): void
     {
-        // FACULTAD DE CIENCIAS SOCIOECONÓMICAS Y EMPRESARIALES
+       // FACULTAD DE CIENCIAS SOCIOECONÓMICAS Y EMPRESARIALES
 
        // Tecnologías
         Carrera::create([
@@ -76,7 +76,7 @@ class CarreraSeeder extends Seeder
             'modalidad' => 'Presencial',
             'duracion' => 6,
             'creditos' => 101,
-            'facultad_id' => 2,
+            'facultad_id' => 1,
         ]);
 
         Carrera::create([
@@ -157,7 +157,7 @@ class CarreraSeeder extends Seeder
             'facultad_id' => 1,
         ]);
         
-        // FACULTAD DE CIENCIAS NATURALES E INGENIERÍA
+       // FACULTAD DE CIENCIAS NATURALES E INGENIERÍA
 
         // Tecnologías
         Carrera::create([
