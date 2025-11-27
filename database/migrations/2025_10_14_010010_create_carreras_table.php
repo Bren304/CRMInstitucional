@@ -13,12 +13,10 @@ return new class extends Migration
             $table->string('SNIES');
             $table->string('nombre');
             $table->text('descripcion')->nullable();
-            $table->enum('nivel', ['Pregrado', 'Tecnológico']);
+            $table->enum('nivel', ['Pregrado', 'Tecnología']);
             $table->string('modalidad');
             $table->integer('duracion'); // Semestres
             $table->integer('creditos'); 
-            $table->decimal('valor_semestre', 12,2);
-            $table->decimal('valor_matricula'); //Generalmente usando SMMLV como referencia
             $table->boolean('estado')->default(true);
 
             // Relación con facultades

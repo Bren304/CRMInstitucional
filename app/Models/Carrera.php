@@ -19,16 +19,12 @@ class Carrera extends Model
         'modalidad',
         'duracion',
         'creditos',
-        'valor_semestre',
-        'valor_matricula',
         'estado',
         'facultad_id',
     ];
 
     protected $casts = [
         'estado' => 'boolean',
-        'valor_semestre' => 'decimal:2',
-        'valor_matricula' => 'decimal:2',
         'duracion' => 'integer',
         'creditos' => 'integer',
     ];

@@ -13,9 +13,9 @@ class FacultadSeeder extends Seeder
      */
     public function run(): void
     {
-        Facultad::create(['nombre' => 'Facultad de Ciencias Naturales e Ingeniería',
-        'descripcion' => 'Facultad dedicada a la formación en ciencias naturales, ingeniería y tecnología.']);
         Facultad::create(['nombre' => 'Facultad de Ciencias Socioeconónimcas y Empresariales',
         'descripcion' => 'Facultad enfocada en la formación en ciencias sociales, economía y administración de empresas.']);
+        Facultad::create(['nombre' => 'Facultad de Ciencias Naturales e Ingeniería',
+        'descripcion' => 'Facultad dedicada a la formación en ciencias naturales, ingeniería y tecnología.']);
     }
 }
