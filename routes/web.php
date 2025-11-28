@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ProspectoController;
 use App\Http\Controllers\Admin\ProspectoHistorialController;
 use App\Http\Controllers\CarreraController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\FacultadController;
 use App\Http\Controllers\MassEmailController;
 use App\Http\Controllers\PreregistroController;
@@ -61,6 +62,11 @@ Route::get('/estudiantes-json', function () {
 
     return response()->json($data);
 });
+
+// Manejar información de estudiantes en la base de datos
+Route::get('/estudiantes', [EstudianteController::class, 'index'])->name('estudiantes.index');
+Route::get('/estudiantes/importar-json', [EstudianteController::class, 'importarDesdeJson'])->name('estudiantes.importar.json');
+Route::get('/estudiantes/{id}', [EstudianteController::class, 'show'])->name('estudiantes.show');
 
 
 Route::get('/', function () {

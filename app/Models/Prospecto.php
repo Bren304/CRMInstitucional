@@ -44,4 +44,9 @@ class Prospecto extends Model
     {
         return $this->hasMany(ProspectoHistorial::class);
     }
+
+    public function estudiante()
+    {
+        return $this->hasOne(Estudiante::class);
+    }
 }
