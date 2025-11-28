@@ -1,61 +1,199 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Documentación del Proyecto CRM Educativo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Introducción
 
-## About Laravel
+Este proyecto es un CRM diseñado para gestionar prospectos interesados
+en programas académicos. Permite administrar preregistros, prospectos,
+carreras, facultades, historial de acciones, envío masivo de correos y
+procesos administrativos internos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 2. Tecnologías Utilizadas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+-   Laravel 10+
+-   PHP 8+
+-   MySQL
+-   TailwindCSS
+-   Blade Templates
+-   SMTP / Mailtrap para pruebas de correo
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 3. Instalación
 
-## Learning Laravel
+### Requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+-   PHP 8.3+
+-   Composer
+-   Laravel 12
+-   MySQL
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Pasos
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+``` bash
+git clone <repositorio>
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-## Laravel Sponsors
+Configurar las credenciales de base de datos y correo en `.env`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Ejecutar migraciones:
 
-### Premium Partners
+``` bash
+php artisan migrate --seed
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 4. Estructura del Proyecto
 
-## Contributing
+    app
+     |- Http
+     |  |- Controllers
+     |- Mail
+     |- Models
+    database
+     |- migrations
+     |- sedders
+    resources
+     |- views
+    routes
+     |- api.php
+     |- web.php
+    storage
+     |- app
+     |  |- estudiantes.json
+    .env
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+    Esta es la lista de los diferentes directorios y archivos usados
+    en el proyecto, cada uno con su propia función y estructura.
 
-## Code of Conduct
+## 5. Modelos y Relaciones
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Carrera
 
-## Security Vulnerabilities
+-   Perteneciente a una Facultad
+-   Asociada a Prospectos y Preregistros
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Preregistro
 
-## License
+-   Contiene datos iniciales del usuario
+-   Genera un Prospecto tras confirmación por email
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Prospecto
+
+-   Pertenece a Facultad
+-   Pertenece a Carrera
+-   Tiene muchos registros de Historial
+-   Se genera desde un Preregistro
+
+### Estudiantes
+
+- Se llena por medio del consumo del API
+- Si comparte dni con un preregistro, se asocia con una PK
+
+### Historial
+
+-   Guarda acciones realizadas por usuarios internos
+-   Incluye información de cambios y quien lo realiza (user_id)
+
+Ejemplo:
+
+``` php
+public function registrarHistorial($descripcion, $tipo)
+{
+    $this->historial()->create([
+        'descripcion' => $descripcion,
+        'tipo' => $tipo,
+        'user_id' => auth()->id(),
+    ]);
+}
+```
+
+## 6. Controladores
+
+### DashboardController
+
+- index(): Cuanta registros y los segmenta
+
+### PreregistroController
+
+Maneja el flujo de preregistro → confirmación → creación de prospecto.
+
+### ProspectoController
+
+-   index(): listar
+-   actualizarEstadoSeguimiento(): actualiza estado
+-   show(): Info. específica
+-   update(): actualizar
+-   marcarPerdido(): eliminar (softdelete)
+
+## 7. Rutas Principales
+
+    /Dahsboard
+    /interesados
+    /prospectos
+    /estudiantes
+    /mass-email
+
+## 8. Vistas Importantes
+
+-   Formulario de prospectos
+-   Listado filtrado
+-   Dashboard administrativo
+-   Historial de acciones
+-   Envío masivo de correos
+
+## 9. Flujos del Sistema
+
+### Flujo de preregistro
+
+1.  Usuario llena preregistro
+2.  Se envía email con token
+3.  Confirma
+4.  Se crea Prospecto
+5.  Se registra historial
+
+### Flujo de Prospecto
+
+1. Recibe información por correo
+2. Decide su interes
+3. Se inscribe, decide hacerlo después
+    o ya no está interesado
+
+### Flujo de Estudiante
+
+1. Se recibe la información por un API
+2. Se filtran los estudiantes (carrera, notas, nivel)
+3. Se obtienen dirección de correos y se envían emails.
+
+## 10. Base de Datos
+
+Tablas: 
+- prospectos\
+- preregistros\
+- facultades\
+- carreras\
+- historial_acciones\
+- estudiantes
+- egresados
+- users
+
+Incluye claves foráneas y relaciones bien definidas.
+
+## 11. Endpoints API
+
+/api/estudiantes
+
+## 12. Cómo Contribuir
+
+-   Sigue estándares de Laravel
+-   Escribe commits claros
+-   Mantén controladores limpios
+-   Usa migraciones correctamente
+
+## 13. Tareas Pendientes (To-Do)
+
+-   Mejorar dashboard estadístico
+-   Agregar filtros avanzados
+-   Integrar API institucional real
+-   Integrar base de datos online
+-   Mejoras gráficas y páginas 404
+-   Despliegue
