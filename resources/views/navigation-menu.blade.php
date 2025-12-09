@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM - Sidebar Navigation</title>
+    <title>CRM- Sidebar Navigation</title>
 
     <!-- Carga Tailwind CSS desde CDN para usar utilidades de diseño responsivo -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -56,15 +56,29 @@
                     -->
                     
                     <!-- Título del sistema -->
-                    <h1 class="text-2xl font-bold text-uts-green">CRM</h1>
+                    <h1 class="text-2xl font-bold text-uts-green">
+                        <a href="{{ route('dashboard') }}">
+                            CRM
+                        </a>
+                    </h1>
                 </div>
 
                 <!-- Sección derecha: nombre de usuario y botón de cerrar sesión -->
                 <div class="flex items-center space-x-4">
                     <!-- Muestra el nombre del usuario autenticado -->
-                    <span class="text-gray-400 text-sm hidden sm:block">
-                        Hola, {{ Auth::user()->name }}
-                    </span>
+
+                    <x-slot name="content">
+                        <div class="block px-4 py-2 text-xs text-gray-400">
+                            {{ __('Manage Account') }}
+                        </div>
+                    </x-slot>
+
+                    <x-dropdown-link href="{{ route('profile.show') }}">
+                        <span class="text-gray-400 text-sm hidden sm:block">
+                            Hola, {{ Auth::user()->name }}
+                        </span>
+                    </x-dropdown-link>
+
 
                     <!-- Formulario de cierre de sesión -->
                     <form method="POST" action="{{ route('logout') }}">

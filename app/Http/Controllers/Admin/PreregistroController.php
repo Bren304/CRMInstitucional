@@ -55,14 +55,14 @@ class PreregistroController extends Controller
         $preregistro = Preregistro::where('token_confirmacion', $token)->firstOrFail();
 
         if (!$preregistro) {
-            return view('confirmacion-error', [
+            return view('guest.confirmacion-error', [
                 'mensaje' => 'El enlace de confirmación no es válido o ya ha sido usado.'
             ]);
         }
 
         // Evitar duplicados
         if (Prospecto::where('email', $preregistro->email)->exists()) {
-            return view('confirmacion-error', [
+            return view('guest.confirmacion-error', [
                 'mensaje' => 'Este correo ya fue confirmado anteriormente.'
             ]);
         }
@@ -93,7 +93,7 @@ class PreregistroController extends Controller
                 'token_confirmacion' => null
             ]);
 
-            return view('confirmacion-exitosa', [
+            return view('guest.confirmacion-exitosa', [
                 'nombre' => $preregistro->nombre_completo
             ]);
 
@@ -101,7 +101,7 @@ class PreregistroController extends Controller
 
             \Log::error("Error en confirmación: ".$e->getMessage());
 
-            return view('confirmacion-error', [
+            return view('guest.confirmacion-error', [
                 'mensaje' => 'Ocurrió un problema al confirmar tu correo. Inténtalo más tarde.'
             ]);
         }
