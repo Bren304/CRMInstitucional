@@ -13,20 +13,26 @@ class EstudianteController extends Controller
 {
     public function index()
     {
+        $this->importarDesdeJson();
         $estudiantes = Estudiante::with(['facultad', 'carrera'])->paginate(20);
 
         return view('estudiantes.index', compact('estudiantes'));
     }
 
-    public function importarDesdeJson()
+    public function obtenerDesdeApiLocal()
     {
-        $path = storage_path('app/estudiantes.json');
+        $response = Http::get(url('/estudiantes-json')); // simula API externa
 
-        if (!file_exists($path)) {
-            return back()->with('error', 'El archivo JSON no existe.');
+        if ($response->failed()) {
+            return back()->with('error', 'No se pudo obtener el JSON.');
         }
 
-        $data = json_decode(file_get_contents($path), true);
+        return $response->json();
+    }
+
+    public function importarDesdeJson()
+    {
+        $data = $this->obtenerDesdeApiLocal();
 
         foreach ($data as $item) {
 
@@ -41,7 +47,7 @@ class EstudianteController extends Controller
 
             // Crear o actualizar estudiante
             Estudiante::updateOrCreate(
-                ['codigo_estudiante' => $item['matricula']], // campo único
+                ['matricula' => $item['matricula']],
                 [
                     'dni' => $item['dni'],
                     'nombre_completo' => $item['nombre'],

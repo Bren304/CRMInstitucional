@@ -14,6 +14,12 @@ Route::get('/carreras/facultad/{id}', function ($id) {
 Route::apiResource('facultades', FacultadController::class);
 Route::apiResource('preregistros', PreregistroController::class);
 
+Route::get('/estudiantes-json', function () {
+    $data = json_decode(file_get_contents(storage_path('app/estudiantes.json')), true);
+    return response()->json($data);
+});
+
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
