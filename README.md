@@ -1,4 +1,4 @@
-# Documentación del Proyecto CRM Educativo
+# Documentación del Proyecto UTS
 
 ## 1. Introducción
 
