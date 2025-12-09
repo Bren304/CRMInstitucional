@@ -15,6 +15,7 @@ class Carrera extends Model
         'SNIES',
         'nombre',
         'descripcion',
+        'programa_id',
         'nivel',
         'modalidad',
         'duracion',
@@ -38,5 +39,10 @@ class Carrera extends Model
     public function preregistros()
     {
         return $this->belongsToMany(Preregistro::class, 'carrera_preregistro')->withTimestamps();
+    }
+
+    public function programa()
+    {
+        return $this->belongsTo(Programa::class);
     }
 }

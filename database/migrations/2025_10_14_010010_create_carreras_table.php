@@ -22,6 +22,9 @@ return new class extends Migration
             // Relación con facultades
             $table->foreignId('facultad_id')->constrained('facultades')->onDelete('cascade');
 
+            // Programa al que pertenece
+            $table->foreignId('programa_id')->constrained('programas')->onDelete('cascade');
+
             $table->timestamps();
         });
     }

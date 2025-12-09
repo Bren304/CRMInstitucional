@@ -11,7 +11,7 @@ class Estudiante extends Model
 
     protected $fillable = [
         'prospecto_id',
-        'codigo_estudiante',
+        'matricula',
         'dni',
         'nombre_completo',
         'email',

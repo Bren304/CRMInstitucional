@@ -29,6 +29,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'programa_id',
+        'estado',
     ];
 
     /**
@@ -62,6 +65,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => \App\Enums\RoleEnum::class,
         ];
+    }
+
+    public function programa()
+    {
+        return $this->belongsTo(Programa::class);
     }
 }

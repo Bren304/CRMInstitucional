@@ -22,6 +22,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 96,
             'facultad_id' => 1,
+            'programa_id' => 1,
         ]);
 
         Carrera::create([
@@ -33,6 +34,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 98,
             'facultad_id' => 1,
+            'programa_id' => 2,
         ]);
 
         Carrera::create([
@@ -44,6 +46,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 95,
             'facultad_id' => 1,
+            'programa_id' => 3,
         ]);
 
         Carrera::create([
@@ -55,6 +58,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 98,
             'facultad_id' => 1,
+            'programa_id' => 4,
         ]);
 
         Carrera::create([
@@ -66,6 +70,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 104,
             'facultad_id' => 1,
+            'programa_id' => 5,
         ]);
 
         Carrera::create([
@@ -77,6 +82,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 101,
             'facultad_id' => 1,
+            'programa_id' => 6,
         ]);
 
         Carrera::create([
@@ -88,6 +94,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 97,
             'facultad_id' => 1,
+            'programa_id' => 7,
         ]);
 
        // Pregrado
@@ -100,6 +107,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 166,
             'facultad_id' => 1,
+            'programa_id' => 1,
         ]);
 
         Carrera::create([
@@ -111,6 +119,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 166,
             'facultad_id' => 1,
+            'programa_id' => 2,
         ]);
 
         Carrera::create([
@@ -122,6 +131,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 162,
             'facultad_id' => 1,
+            'programa_id' => 3,
         ]);
 
         Carrera::create([
@@ -133,6 +143,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 167,
             'facultad_id' => 1,
+            'programa_id' => 4,
         ]);
 
         Carrera::create([
@@ -144,6 +155,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 173,
             'facultad_id' => 1,
+            'programa_id' => 5,
         ]);
 
         Carrera::create([
@@ -155,6 +167,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 174,
             'facultad_id' => 1,
+            'programa_id' => 6,
         ]);
         
        // FACULTAD DE CIENCIAS NATURALES E INGENIERÍA
@@ -169,6 +182,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 96,
             'facultad_id' => 2,
+            'programa_id' => 8,
         ]);
 
         Carrera::create([
@@ -180,6 +194,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 99,
             'facultad_id' => 2,
+            'programa_id' => 9,
         ]);
 
         Carrera::create([
@@ -191,6 +206,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 107,
             'facultad_id' => 2,
+            'programa_id' => 10,
         ]);
 
         Carrera::create([
@@ -202,6 +218,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 103,
             'facultad_id' => 2,
+            'programa_id' => 11,
         ]);
 
         Carrera::create([
@@ -213,6 +230,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 92,
             'facultad_id' => 2,
+            'programa_id' => 12,
         ]);
 
         Carrera::create([
@@ -224,6 +242,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 108,
             'facultad_id' => 2,
+            'programa_id' => 13,
         ]);
 
         Carrera::create([
@@ -235,6 +254,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 103,
             'facultad_id' => 2,
+            'programa_id' => 14,
         ]);
 
         Carrera::create([
@@ -246,6 +266,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 97,
             'facultad_id' => 2,
+            'programa_id' => 15,
         ]);
 
         Carrera::create([
@@ -257,6 +278,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 6,
             'creditos' => 84,
             'facultad_id' => 2,
+            'programa_id' => 16,
         ]);
 
         // Pregrados
@@ -269,6 +291,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 173,
             'facultad_id' => 2,
+            'programa_id' => 8,
         ]);
 
         Carrera::create([
@@ -280,6 +303,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 170,
             'facultad_id' => 2,
+            'programa_id' => 9,
         ]);
 
         Carrera::create([
@@ -291,6 +315,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 179,
             'facultad_id' => 2,
+            'programa_id' => 10,
         ]);
 
         Carrera::create([
@@ -302,6 +327,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 172,
             'facultad_id' => 2,
+            'programa_id' => 11,
         ]);
 
         Carrera::create([
@@ -313,6 +339,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 152,
             'facultad_id' => 2,
+            'programa_id' => 12,
         ]);
 
         Carrera::create([
@@ -324,6 +351,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 180,
             'facultad_id' => 2,
+            'programa_id' => 13,
         ]);
 
         Carrera::create([
@@ -335,6 +363,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 172,
             'facultad_id' => 2,
+            'programa_id' => 14,
         ]);
 
         Carrera::create([
@@ -346,6 +375,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 167,
             'facultad_id' => 2,
+            'programa_id' => 15,
         ]);
 
         Carrera::create([
@@ -357,6 +387,7 @@ class CarreraSeeder extends Seeder
             'duracion' => 4,
             'creditos' => 143,
             'facultad_id' => 2,
+            'programa_id' => 16,
         ]);
     }
 }
