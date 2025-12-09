@@ -14,7 +14,7 @@ class DashboardController extends Controller
         $prospectos = Prospecto::count();
         $interesadosPerdidos = Prospecto::where('estado', 'Perdido')->count();
 
-        return view('dashboard', compact(
+        return view('admin\dashboard', compact(
             'totalInteresados',
             'prospectos',
             'interesadosPerdidos'

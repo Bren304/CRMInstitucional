@@ -11,6 +11,7 @@ use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\FacultadController;
 use App\Http\Controllers\MassEmailController;
 use App\Http\Controllers\PreregistroController;
+use App\Http\Controllers\Admin\UsuariosController;
 
 Route::resource('preregistros', PreregistroController::class)->only([
     'create', 'store'
@@ -20,22 +21,42 @@ Route::get('/mass-email', [MassEmailController::class, 'index'])->name('mass_ema
 Route::post('/mass-email', [MassEmailController::class, 'store'])->name('mass_email.store');
 
 // Gestión administrativa
-Route::prefix('admin')->name('admin.')->group(function () {
-    //Preregistros
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+    // Preregistros
     Route::get('/preregistros', [AdminPreregistroController::class, 'index'])->name('preregistros.index');
     Route::post('/preregistros/enviar', [AdminPreregistroController::class, 'enviarCorreos'])->name('preregistros.enviar');
 
-    //Prospectos
+    // Prospectos
     Route::get('/prospectos', [ProspectoController::class, 'index'])->name('prospectos.index');
     Route::get('/prospectos/{id}/editar', [ProspectoController::class, 'edit'])->name('prospectos.edit');
     Route::put('/prospectos/{id}/perdido', [ProspectoController::class, 'marcarperdido'])->name('prospectos.perdido');
     Route::put('/prospectos/{id}/estado', [ProspectoController::class, 'actualizarEstadoSeguimiento'])->name('prospectos.actualizarEstadoSeguimiento');
     Route::put('/prospectos/{id}/update', [ProspectoController::class, 'update'])->name('prospectos.update');
 
+    // usuarios
+    Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios.index');
+    Route::get('/usuarios/crear', [UsuariosController::class, 'create'])->name('usuarios.create');
+    Route::get('/usuarios/{id}/editar', [UsuariosController::class, 'edit'])->name('usuarios.edit');
+    Route::post('/usuarios', [UsuariosController::class, 'store'])->name('usuarios.store');
+    Route::put('/usuarios/{id}', [UsuariosController::class, 'update'])->name('usuarios.update');
+    Route::delete('/usuarios/{id}', [UsuariosController::class, 'destroy'])->name('usuarios.destroy');
+
+
     // Historial de Prospectos
     Route::post('prospectos/{prospecto}/historial', [ProspectoHistorialController::class, 'store'])->name('prospectos.historial.store');
     Route::get('prospectos/{prospecto}', [ProspectoController::class, 'show'])->name('prospectos.show');
 });
+
+Route::middleware(['auth', 'role:coordinacion'])
+    ->prefix('coordinacion')
+    ->name('coordinacion.')
+    ->group(function () {
+        
+        
+    })
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
 
