@@ -27,6 +27,7 @@ class ProspectoController extends Controller
         $estadoNuevo = $request->estado_seguimiento;
 
         $prospecto->estado_seguimiento = $request->estado_seguimiento;
+        $prospecto->estado = 1;
         $prospecto->save();
 
         $prospecto->registrarHistorial(
@@ -45,7 +46,7 @@ class ProspectoController extends Controller
 
         $carrerasSeleccionadas = $prospecto->carreras->pluck('id')->toArray();
 
-        return view('admin.prospectos.edit', compact(
+        return view('prospectos.edit', compact(
             'prospecto',
             'carreras',
             'facultades',
@@ -124,7 +125,7 @@ class ProspectoController extends Controller
         }
 
         return redirect()
-            ->route('admin.prospectos.index')
+            ->route('prospectos.index')
             ->with('success', 'Prospecto actualizado correctamente.');
     }
 
@@ -145,6 +146,6 @@ class ProspectoController extends Controller
     {
         $prospecto->load('historial.user');
 
-        return view('admin.prospectos.historial', compact('prospecto'));
+        return view('prospectos.historial', compact('prospecto'));
     }
 }
