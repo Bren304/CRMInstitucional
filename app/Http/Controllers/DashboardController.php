@@ -15,7 +15,7 @@ class DashboardController extends Controller
         $servicio->importar();
 
         $totalInteresados = Preregistro::count();
-        $prospectos = Prospecto::count();
+        $prospectos = Prospecto::where('estado', '!=', 'Perdido')->count();
         $interesadosPerdidos = Prospecto::where('estado', 'Perdido')->count();
         $estudiantesActivos = Estudiante::where('estado', 'activo')->count();
 
