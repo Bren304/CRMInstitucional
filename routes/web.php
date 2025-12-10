@@ -56,7 +56,7 @@ Route::middleware(['auth', 'role:coordinacion'])
     ->group(function () {
         
         
-    })
+});
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
 
@@ -72,7 +72,7 @@ Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carrer
 Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
 
 // Acceder al archivo JSON de estudiantes
-Route::get('/estudiantes-json', function () {
+Route::get('/estudiantes-api', function () {
     $path = storage_path('app/estudiantes.json');
 
     if (!file_exists($path)) {
