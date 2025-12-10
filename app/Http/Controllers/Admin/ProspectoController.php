@@ -13,7 +13,7 @@ class ProspectoController extends Controller
     public function index()
     {
         $prospectos = Prospecto::latest()->paginate(10);
-        return view('admin.prospectos.index', compact('prospectos'));
+        return view('prospectos.index', compact('prospectos'));
     }
 
     public function actualizarEstadoSeguimiento(Request $request, $id)

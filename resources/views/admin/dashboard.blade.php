@@ -4,7 +4,7 @@
             <div class="max-w-7xl mx-auto">
 
                 <!-- Header -->
-                <header class="text-center mb-16 mt-10">
+                <header class="text-center mb-16 mt-14">
                     <h1 class="text-4xl font-bold text-gray-900 tracking-tight">
                         Panel de Control
                     </h1>
