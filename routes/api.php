@@ -14,7 +14,7 @@ Route::get('/carreras/facultad/{id}', function ($id) {
 Route::apiResource('facultades', FacultadController::class);
 Route::apiResource('preregistros', PreregistroController::class);
 
-Route::get('/estudiantes-json', function () {
+Route::get('/estudiantes', function () {
     $data = json_decode(file_get_contents(storage_path('app/estudiantes.json')), true);
     return response()->json($data);
 });

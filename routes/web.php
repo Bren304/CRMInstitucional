@@ -71,19 +71,6 @@ Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('c
 Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carreras.update');
 Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
 
-// Acceder al archivo JSON de estudiantes
-Route::get('/estudiantes-api', function () {
-    $path = storage_path('app/estudiantes.json');
-
-    if (!file_exists($path)) {
-        abort(404, "Archivo no encontrado");
-    }
-
-    $data = json_decode(file_get_contents($path), true);
-
-    return response()->json($data);
-});
-
 // Manejar información de estudiantes en la base de datos
 Route::get('/estudiantes', [EstudianteController::class, 'index'])->name('estudiantes.index');
 Route::get('/estudiantes/importar-json', [EstudianteController::class, 'importarDesdeJson'])->name('estudiantes.importar.json');
