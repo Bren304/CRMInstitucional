@@ -1,15 +1,21 @@
 <x-app-layout>
-    <div class="max-w-4xl mx-auto py-8">
+    <div class="max-w-4xl mx-auto py-8 mt-20">
 
         {{-- Información del prospecto --}}
-        <h1 class="text-2xl font-bold mb-6">
+        <h1 class="text-2xl text-uts-green font-bold mb-6">
             {{ $prospecto->nombre_completo }}
         </h1>
 
         <div class="bg-white text-black shadow rounded p-5 mb-8">
             <p><strong>Email:</strong> {{ $prospecto->email }}</p>
             <p><strong>Teléfono:</strong> {{ $prospecto->telefono }}</p>
-            <p><strong>Estado:</strong> {{ $prospecto->estado }}</p>
+            @php
+            $estado_text = match($prospecto->estado){
+                0 => 'Inactivo',
+                1 => 'Activo',
+            }
+            @endphp
+            <p><strong>Estado:</strong> {{ $estado_text }}</p>
         </div>
 
         {{-- Formulario para añadir nota manual --}}

@@ -185,7 +185,7 @@
                                             'Confirmado' => ['bg' => 'bg-green-100', 'text' => 'text-green-800', 'icon' => 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'],
                                             'Después' => ['bg' => 'bg-yellow-100', 'text' => 'text-yellow-800', 'icon' => 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
                                             'Cancelado' => ['bg' => 'bg-red-100', 'text' => 'text-red-800', 'icon' => 'M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z'],
-                                            'Perdido' => ['bg' => 'bg-gray-200', 'text' => 'text-gray-700', 'icon' => 'M6 18L18 6M6 6l12 12'],
+                                            'Perdido' => ['bg' => 'bg-red-200', 'text' => 'text-gray-700', 'icon' => 'M6 18L18 6M6 6l12 12'],
                                             default => ['bg' => 'bg-gray-100', 'text' => 'text-gray-600', 'icon' => 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z']
                                         };
                                     @endphp
