@@ -49,6 +49,15 @@
                                 'footer_icon_color' => 'text-uts-green',
                                 'footer_text' => 'Atentos a anuncios'
                             ],
+                            [
+                                'title' => 'Graduados',
+                                'value' => $graduados ?? 0,
+                                'color' => 'green',
+                                'badge' => 'Activos',
+                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"/>',
+                                'footer_icon_color' => 'text-uts-green',
+                                'footer_text' => 'Atentos a anuncios'  
+                            ]
                         ];
                     @endphp
 
