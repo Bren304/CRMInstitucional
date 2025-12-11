@@ -85,7 +85,7 @@
                     Administra estudiantes, preregistros y usuarios desde una sola plataforma.
                 </p>
 
-                <a href="{{ url('/dashboard') }}"
+                <a href="{{ url('/interesados/create') }}"
                    class="inline-block bg-uts-green hover:bg-uts-green text-white font-semibold px-8 py-4 rounded-lg shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 text-lg">
                    Entrar al sistema
                 </a>

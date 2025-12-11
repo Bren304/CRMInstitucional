@@ -111,8 +111,9 @@
                     <span class="font-medium">Inicio</span>
                 </a>
                 
-                <!-- Enlace: Preregistros -->
-                <a href="{{ url('preregistros/create') }}" 
+                @if(auth()->user()->role->value != 'cae')
+                <!-- Enlace: Interesados -->
+                <a href="{{ url('interesados/create') }}" 
                    class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
@@ -120,9 +121,11 @@
                     </svg>
                     <span class="font-medium">Interesados</span>
                 </a>
+                @endif
 
+                @if(auth()->user()->role->value != 'cae')
                 <!-- Enlace: Prospectos -->
-                <a href="{{ url('admin/prospectos') }}" 
+                <a href="{{ url('gestion/prospectos') }}" 
                    class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
@@ -130,8 +133,9 @@
                     </svg>
                     <span class="font-medium">Prospectos</span>
                 </a>
+                @endif
 
-                <a href="{{ url('estudiantes') }}" 
+                <a href="{{ url('info/estudiantes') }}" 
                    class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
@@ -139,6 +143,7 @@
                     <span class="font-medium">Estudiantes</span>
                 </a>
 
+                @if(auth()->user()->role->value === 'admin')
                 <a href="{{ url('admin/usuarios') }}" 
                    class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -146,8 +151,9 @@
                     </svg>
                     <span class="font-medium">Usuarios</span>
                 </a>
+                @endif
                 
-                <!-- Enlace: Carreras -->
+                @if(auth()->user()->role->value === 'admin')
                 <a href="{{ url('carreras') }}" 
                    class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -156,6 +162,7 @@
                     </svg>
                     <span class="font-medium">Carreras</span>
                 </a>
+                @endif
 
                 <a href="{{ url('/mass-email') }}" 
                    class="flex items-center space-x-3 text-uts-green hover:text-white hover:bg-uts-green px-4 py-3 rounded-lg transition duration-200">

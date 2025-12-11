@@ -10,18 +10,18 @@
                     </h1>
                     <p class="mt-4 text-gray-600 max-w-xl mx-auto">
                         Bienvenido al <span class="text-uts-green font-semibold">CRM UTS</span>. 
-                        Administra preregistros, estudiantes y usuarios desde un solo lugar.
+                        Administra Interesados,, prospectos, estudiantes y usuarios desde un solo lugar.
                     </p>
                 </header>
 
                 <!-- Botón Principal -->
                 <div class="flex justify-center mb-16">
-                    <a href="{{ url('preregistros/create') }}"
+                    <a href="{{ url('interesados/create') }}"
                        class="group inline-flex items-center px-10 py-4 rounded-xl bg-uts-green text-white font-semibold shadow-lg hover:shadow-2xl hover:bg-green-700 transition-all duration-300 hover:-translate-y-1">
                         <svg class="w-6 h-6 mr-3 group-hover:rotate-90 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                         </svg>
-                        Crear Nuevo Preregistro
+                        Crear Nuevo Interesado
                     </a>
                 </div>
 
@@ -36,7 +36,7 @@
                                 'value' => $totalInteresados,
                                 'color' => 'blue',
                                 'badge' => 'Total',
-                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>',
+                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>',
                                 'footer_icon_color' => 'text-green-500',
                                 'footer_text' => 'Registro histórico'
                             ],
@@ -45,7 +45,7 @@
                                 'value' => $prospectos ?? 0,
                                 'color' => 'green',
                                 'badge' => 'Activos',
-                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/>',
+                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4"/>',
                                 'footer_icon_color' => 'text-uts-green',
                                 'footer_text' => 'En seguimiento'
                             ],
@@ -54,7 +54,7 @@
                                 'value' => $interesadosPerdidos ?? 0,
                                 'color' => 'red',
                                 'badge' => 'Inactivos',
-                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"/>',
+                                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01"/>',
                                 'footer_icon_color' => 'text-red-500',
                                 'footer_text' => 'Requiere atención'
                             ],

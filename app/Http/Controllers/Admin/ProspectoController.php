@@ -12,8 +12,31 @@ class ProspectoController extends Controller
 {
     public function index()
     {
-        $prospectos = Prospecto::latest()->paginate(10);
-        return view('prospectos.index', compact('prospectos'));
+        $rol = auth()->user()->role->value;
+        $programaId = auth()->user()->programa_id;
+        $facultadId = auth()->user()->facultad_id;
+
+        switch($rol){
+            case 'admin':
+                $prospectos = Prospecto::latest()->paginate(10);
+                return view('prospectos.index', compact('prospectos'));
+            
+            case 'coordinacion':
+                $prospectos = Prospecto::latest()
+                ->whereHas('carreras', function ($query) use ($programaId) {
+                    $query->where('programa_id', $programaId);
+                })
+                ->paginate(10);
+
+                return view('prospectos.index', compact('prospectos'));
+            
+            case 'decanatura':
+                $prospectos = Prospecto::latest()
+                ->where('facultad_id', $facultadId)
+                ->paginate(10);
+
+                return view('prospectos.index', compact('prospectos'));
+        }
     }
 
     public function actualizarEstadoSeguimiento(Request $request, $id)
@@ -68,7 +91,7 @@ class ProspectoController extends Controller
             'carreras.*' => 'exists:carreras,id',
         ]);
 
-        $original = $prospecto->replicate();
+        $original = $prospecto->getOriginal();
 
         $prospecto->update($validated);
 
@@ -78,7 +101,7 @@ class ProspectoController extends Controller
         $prospecto->carreras()->sync($nuevasCarreras);
 
         // Cambio nombre
-        if ($original->nombre_completo !== $prospecto->nombre_completo) {
+        if ($original['nombre_completo'] !== $prospecto->nombre_completo) {
             $prospecto->registrarHistorial(
                 "Se actualizó el nombre de '{$original->nombre_completo}' a '{$prospecto->nombre_completo}'.",
                 "actualizacion",
@@ -86,7 +109,7 @@ class ProspectoController extends Controller
         }
 
         // Cambio email
-        if ($original->email !== $prospecto->email) {
+        if ($original['email'] !== $prospecto->email) {
             $prospecto->registrarHistorial(
                 "Se cambió el correo de '{$original->email}' a '{$prospecto->email}'.",
                 "actualizacion",
@@ -94,7 +117,7 @@ class ProspectoController extends Controller
         }
 
         // Cambio telefono
-        if ($original->telefono !== $prospecto->telefono) {
+        if ($original['telefono'] !== $prospecto->telefono) {
             $prospecto->registrarHistorial(
                 "Se actualizó el teléfono de '{$original->telefono}' a '{$prospecto->telefono}'.",
                 "actualizacion",
@@ -102,7 +125,7 @@ class ProspectoController extends Controller
         }
 
         // Cambio facultad
-        if ($original->facultad_id !== $prospecto->facultad_id) {
+        if ($original['facultad_id'] !== (int)$prospecto->facultad_id) {
             $prospecto->registrarHistorial(
                 "Se cambió la facultad seleccionada.",
                 "actualizacion",
@@ -110,7 +133,7 @@ class ProspectoController extends Controller
         }
 
         // Cambio estado de seguimiento
-        if ($original->estado_seguimiento !== $prospecto->estado_seguimiento) {
+        if ($original['estado_seguimiento'] !== $prospecto->estado_seguimiento) {
             $prospecto->registrarHistorial(
                 "Se cambió el estado de seguimiento de '{$original->estado_seguimiento}' a '{$prospecto->estado_seguimiento}'.",
                 "estado",
@@ -125,7 +148,7 @@ class ProspectoController extends Controller
         }
 
         return redirect()
-            ->route('prospectos.index')
+            ->route('gestion.prospectos.index')
             ->with('success', 'Prospecto actualizado correctamente.');
     }
 
