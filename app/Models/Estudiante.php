@@ -21,7 +21,12 @@ class Estudiante extends Model
         'semestre_actual',
         'promedio_semestre',
         'promedio_general',
+        'graduado',
         'estado',
+    ];
+
+    protected $casts = [
+        'graduado' => 'boolean',
     ];
 
     // ----------------------------------

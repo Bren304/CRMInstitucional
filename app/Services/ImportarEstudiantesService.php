@@ -38,6 +38,7 @@ class ImportarEstudiantesService
                     'semestre_actual' => $item['semestre'],
                     'promedio_semestre' => $item['promedio_semestre'],
                     'promedio_general' => $item['promedio_general'],
+                    'graduado' => $item['graduado'],
                     'estado' => $item['estatus'],
                 ]
             );

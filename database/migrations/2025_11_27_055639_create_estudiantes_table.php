@@ -22,6 +22,7 @@ return new class extends Migration
             $table->decimal('promedio_semestre');
             $table->decimal('promedio_general');
             $table->enum('estado', ['Activo', 'Inactivo', 'Graduado', 'Retirado'])->default('Activo');
+            $table->boolean('graduado')->default('0');
             $table->timestamps();
 
             $table->foreign('prospecto_id')->references('id')->on('prospectos')->onDelete('set null');
