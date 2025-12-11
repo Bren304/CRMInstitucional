@@ -22,7 +22,7 @@
         <div class="bg-white text-black shadow rounded p-5 mb-8">
             <h2 class="text-xl font-bold mb-4">Agregar gestión</h2>
 
-            <form action="{{ route('admin.prospectos.historial.store', $prospecto->id) }}" method="POST">
+            <form action="{{ route('gestion.prospectos.historial.store', $prospecto->id) }}" method="POST">
                 @csrf
 
                 <label class="block mb-2 font-semibold">Tipo de acción</label>

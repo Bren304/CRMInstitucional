@@ -13,28 +13,22 @@ use App\Http\Controllers\MassEmailController;
 use App\Http\Controllers\PreregistroController;
 use App\Http\Controllers\Admin\UsuariosController;
 
-Route::resource('preregistros', PreregistroController::class)->only([
+Route::resource('interesados', PreregistroController::class)->only([
     'create', 'store'
 ]);
 
 Route::get('/mass-email', [MassEmailController::class, 'index'])->name('mass_email.index');
 Route::post('/mass-email', [MassEmailController::class, 'store'])->name('mass_email.store');
 
-// Gestión administrativa
+// Rutas exclusivas del administrador
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+
     // Preregistros
     Route::get('/preregistros', [AdminPreregistroController::class, 'index'])->name('preregistros.index');
     Route::post('/preregistros/enviar', [AdminPreregistroController::class, 'enviarCorreos'])->name('preregistros.enviar');
-
-    // Prospectos
-    Route::get('/prospectos', [ProspectoController::class, 'index'])->name('prospectos.index');
-    Route::get('/prospectos/{id}/editar', [ProspectoController::class, 'edit'])->name('prospectos.edit');
-    Route::put('/prospectos/{id}/perdido', [ProspectoController::class, 'marcarperdido'])->name('prospectos.perdido');
-    Route::put('/prospectos/{id}/estado', [ProspectoController::class, 'actualizarEstadoSeguimiento'])->name('prospectos.actualizarEstadoSeguimiento');
-    Route::put('/prospectos/{id}/update', [ProspectoController::class, 'update'])->name('prospectos.update');
 
     // usuarios
     Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios.index');
@@ -44,37 +38,47 @@ Route::middleware(['auth', 'role:admin'])
     Route::put('/usuarios/{id}', [UsuariosController::class, 'update'])->name('usuarios.update');
     Route::delete('/usuarios/{id}', [UsuariosController::class, 'destroy'])->name('usuarios.destroy');
 
+    // Rutas específicas para la gestión de carreras
+    Route::get('/carreras', [CarreraController::class, 'index'])->name('carreras.index');
+    Route::get('/carreras/crear', [CarreraController::class, 'create'])->name('carreras.create');
+    Route::post('/carreras', [CarreraController::class, 'store'])->name('carreras.store');
+    Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('carreras.edit');
+    Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carreras.update');
+    Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
+});
 
+Route::middleware(['auth', 'role:admin,decanatura,coordinacion'])
+    ->prefix('gestion')
+    ->name('gestion.')
+    ->group(function () {
+                
+    // Prospectos
+    Route::get('/prospectos', [ProspectoController::class, 'index'])->name('prospectos.index');
+    Route::get('/prospectos/{id}/editar', [ProspectoController::class, 'edit'])->name('prospectos.edit');
+    Route::put('/prospectos/{id}/perdido', [ProspectoController::class, 'marcarperdido'])->name('prospectos.perdido');
+    Route::put('/prospectos/{id}/estado', [ProspectoController::class, 'actualizarEstadoSeguimiento'])->name('prospectos.actualizarEstadoSeguimiento');
+    Route::put('/prospectos/{id}/update', [ProspectoController::class, 'update'])->name('prospectos.update');
+    
     // Historial de Prospectos
     Route::post('prospectos/{prospecto}/historial', [ProspectoHistorialController::class, 'store'])->name('prospectos.historial.store');
     Route::get('prospectos/{prospecto}', [ProspectoController::class, 'show'])->name('prospectos.show');
 });
 
-Route::middleware(['auth', 'role:coordinacion'])
-    ->prefix('coordinacion')
-    ->name('coordinacion.')
+Route::middleware(['auth', 'role:admin,decanatura,coordinacion,cae'])
+    ->prefix('info')
+    ->name('info.')
     ->group(function () {
-        
-        
+
+    // Manejar información de estudiantes en la base de datos
+    Route::get('/estudiantes', [EstudianteController::class, 'index'])->name('estudiantes.index');
+    Route::get('/estudiantes/importar-json', [EstudianteController::class, 'importarDesdeJson'])->name('estudiantes.importar.json');
+    Route::get('/estudiantes/{id}', [EstudianteController::class, 'show'])->name('estudiantes.show');
 });
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
 
 Route::resource('facultades', FacultadController::class);
 Route::resource('carreras', CarreraController::class);
-
-// Rutas específicas para la gestión de carreras
-Route::get('/carreras', [CarreraController::class, 'index'])->name('carreras.index');
-Route::get('/carreras/crear', [CarreraController::class, 'create'])->name('carreras.create');
-Route::post('/carreras', [CarreraController::class, 'store'])->name('carreras.store');
-Route::get('/carreras/{id}/editar', [CarreraController::class, 'edit'])->name('carreras.edit');
-Route::put('/carreras/{id}', [CarreraController::class, 'update'])->name('carreras.update');
-Route::delete('/carreras/{id}', [CarreraController::class, 'destroy'])->name('carreras.destroy');
-
-// Manejar información de estudiantes en la base de datos
-Route::get('/estudiantes', [EstudianteController::class, 'index'])->name('estudiantes.index');
-Route::get('/estudiantes/importar-json', [EstudianteController::class, 'importarDesdeJson'])->name('estudiantes.importar.json');
-Route::get('/estudiantes/{id}', [EstudianteController::class, 'show'])->name('estudiantes.show');
 
 
 Route::get('/', function () {

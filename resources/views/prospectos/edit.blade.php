@@ -3,7 +3,7 @@
 
         <h2 class="text-2xl font-bold mb-4 text-gray-800">Editar Prospecto</h2>
 
-        <form action="{{ route('admin.prospectos.update', $prospecto->id) }}" method="POST" class="space-y-6">
+        <form action="{{ route('gestion.prospectos.update', $prospecto->id) }}" method="POST" class="space-y-6">
             @csrf
             @method('PUT')
 

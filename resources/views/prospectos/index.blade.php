@@ -129,7 +129,7 @@
                         @forelse ($prospectos as $prospecto)
                             <tr class="hover:bg-gray-50 transition duration-150 ease-in-out">
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                    {{ $loop->iteration + ($prospectos->currentPage() - 1) * $prospectos->perPage() }}
+                                    {{ $prospecto->id}}
                                 </td>
                                 <td class="px-6 py-4 text-sm text-gray-900">
                                     <div class="flex items-center">
@@ -139,7 +139,7 @@
                                             </span>
                                         </div>
                                         <div class="ml-3">
-                                            <a href="{{ route('admin.prospectos.show', $prospecto) }}"
+                                            <a href="{{ route('gestion.prospectos.show', $prospecto) }}"
                                                 class="text-blue-600 underline font-semibold">
                                                     {{ $prospecto->nombre_completo }}
                                             </a>
@@ -199,7 +199,7 @@
                                 <td class="px-6 py-4 text-center">
 
                                     <!-- Acción: Cambiar estado (se deja igual que antes) -->
-                                    <form method="POST" action="{{ route('admin.prospectos.actualizarEstadoSeguimiento', $prospecto->id) }}" 
+                                    <form method="POST" action="{{ route('gestion.prospectos.actualizarEstadoSeguimiento', $prospecto->id) }}" 
                                         class="inline-flex items-center gap-2 mb-2">
                                         @csrf
                                         @method('PUT')
@@ -222,7 +222,7 @@
                                     </form>
 
                                     <!-- Acción: Editar -->
-                                    <a href="{{ route('admin.prospectos.edit', $prospecto->id) }}"
+                                    <a href="{{ route('gestion.prospectos.edit', $prospecto->id) }}"
                                     class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition duration-200 ease-in-out transform hover:scale-105 mr-1">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
                                             <path fill-rule="evenodd" d="M11.013 2.513a1.75 1.75 0 0 1 2.475 2.474L6.226 12.25a2.751 2.751 0 0 1-.892.596l-2.047.848a.75.75 0 0 1-.98-.98l.848-2.047a2.75 2.75 0 0 1 .596-.892l7.262-7.261Z" clip-rule="evenodd" />
@@ -231,7 +231,7 @@
                                     </a>
                                     
                                     <!-- Acción: Marcar como Perdido -->
-                                    <form action="{{ route('admin.prospectos.perdido', $prospecto->id) }}" method="POST" class="inline">
+                                    <form action="{{ route('gestion.prospectos.perdido', $prospecto->id) }}" method="POST" class="inline">
                                         @csrf
                                         @method('PUT')
                                         <button type="submit"

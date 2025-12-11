@@ -18,7 +18,7 @@
                             <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                                 <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
                             </svg>
-                            <a href="{{ route('estudiantes.index') }}"
+                            <a href="{{ route('info.estudiantes.index') }}"
                                class="ml-1 text-sm font-medium text-gray-700 hover:text-uts-green md:ml-2 transition-colors duration-200">
                                 Estudiantes
                             </a>
@@ -67,7 +67,7 @@
                     
                     <!-- Acciones -->
                     <div class="flex flex-col sm:flex-row gap-3">                        
-                        <a href="{{ route('estudiantes.index') }}" 
+                        <a href="{{ route('info.estudiantes.index') }}" 
                            class="inline-flex items-center justify-center px-5 py-2.5 bg-uts-green text-white font-medium rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-uts-green">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
@@ -206,7 +206,7 @@
                                 </dl>
                             </div>
                             <div class="flex items-center justify-center md:justify-end">
-                                <a href="{{ route('admin.prospectos.show', $estudiante->prospecto->id) }}" 
+                                <a href="{{ route('info.prospectos.show', $estudiante->prospecto->id) }}" 
                                    class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-purple-500 to-purple-600 text-white font-medium rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">
                                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
