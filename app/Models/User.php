@@ -30,6 +30,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'facultad_id',
         'programa_id',
         'estado',
     ];
@@ -72,5 +73,10 @@ class User extends Authenticatable
     public function programa()
     {
         return $this->belongsTo(Programa::class);
+    }
+
+    public function facultad()
+    {
+        return $this->belongsTo(Facultad::class);
     }
 }

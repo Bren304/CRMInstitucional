@@ -243,9 +243,8 @@
                                 @enderror
                             </div>
 
-                            <!-- Programa -->
-                            @if(isset($programas))
-                            <div>
+                            <!-- PROGRAMA -->
+                            <div id="programa_container" class="{{ $user->role->value === 'decano' ? 'hidden' : '' }}">
                                 <div class="flex items-center justify-between mb-2">
                                     <label for="programa_id" class="block text-sm font-medium text-gray-900">
                                         Programa
@@ -254,32 +253,61 @@
                                 </div>
                                 <div class="relative">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                                         </svg>
                                     </div>
-                                    <select id="programa_id" 
-                                            name="programa_id" 
-                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-uts-green focus:border-uts-green transition-all duration-200 text-gray-900 appearance-none bg-white">
-                                        <option value="">Sin programa asignado</option>
-                                        @foreach($programas as $programa)
-                                            <option value="{{ $programa->id }}" 
-                                                    {{ old('programa_id', $user->programa_id) == $programa->id ? 'selected' : '' }}>
+
+                                    <select id="programa_id"
+                                            name="programa_id"
+                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg
+                                                focus:ring-2 focus:ring-uts-green focus:border-uts-green
+                                                text-gray-900 transition-all duration-200">
+                                        <option value="">Sin programa</option>
+                                        @foreach ($programas as $programa)
+                                            <option value="{{ $programa->id }}"
+                                                {{ old('programa_id', $user->programa_id) == $programa->id ? 'selected' : '' }}>
                                                 {{ $programa->nombre }}
                                             </option>
                                         @endforeach
                                     </select>
-                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </div>
+                            </div>
+
+                            <!-- FACULTAD -->
+                            <div id="facultad_container" class="{{ $user->role->value !== 'decano' ? 'hidden' : '' }}">
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="facultad_id" class="block text-sm font-medium text-gray-900">
+                                        Facultad
+                                    </label>
+                                    <span class="text-xs text-gray-500">Solo para decanos</span>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m6 8h.01M6 18h.01M4 10h16M4 14h16M4 18h16"></path>
                                         </svg>
                                     </div>
+
+                                    <select id="facultad_id"
+                                            name="facultad_id"
+                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg
+                                                focus:ring-2 focus:ring-uts-green focus:border-uts-green
+                                                text-gray-900 transition-all duration-200">
+                                        <option value="">Seleccione una facultad</option>
+                                        @foreach ($facultades as $fac)
+                                            <option value="{{ $fac->id }}"
+                                                {{ old('facultad_id', $user->facultad_id) == $fac->id ? 'selected' : '' }}>
+                                                {{ $fac->nombre }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
-                                @error('programa_id')
-                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                                @enderror
                             </div>
-                            @endif
                         </div>
 
                         <!-- Estado (si existe en el modelo) -->
@@ -331,18 +359,18 @@
                         @endif
 
                         <!-- Botones -->
-                        <div class="pt-6 border-t border-gray-200">
+                        <div class="pt-6 border-t border-gray-200 mt-8">
                             <div class="flex flex-col sm:flex-row gap-4">
                                 <button type="submit"
-                                        class="flex-1 inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-uts-green to-green-600 text-white font-medium rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-uts-green">
+                                        class="flex-1 inline-flex items-center justify-center px-6 py-3 bg-uts-green text-white font-medium rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-uts-green">
                                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
                                     </svg>
-                                    Actualizar Usuario
+                                    Actualizar Información
                                 </button>
                                 
                                 <a href="{{ route('admin.usuarios.index') }}"
-                                   class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                                   class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-red-500 hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
                                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                                     </svg>
@@ -454,5 +482,25 @@
                 }
             });
         }
+
+        const roleSelect = document.getElementById('role');
+        const programaContainer = document.getElementById('programa_container');
+        const facultadContainer = document.getElementById('facultad_container');
+
+        function actualizarCampos() {
+            const rol = roleSelect.value;
+
+            if (rol === 'decanatura') {
+                programaContainer.classList.add('hidden');
+                facultadContainer.classList.remove('hidden');
+            } else {
+                facultadContainer.classList.add('hidden');
+                programaContainer.classList.remove('hidden');
+            }
+        }
+
+        roleSelect.addEventListener('change', actualizarCampos);
+        actualizarCampos();
+
     </script>
 </x-app-layout>

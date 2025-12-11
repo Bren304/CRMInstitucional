@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->enum('role', ['admin', 'coordinacion', 'decanatura', 'cae', 'invitado'])->default('invitado');
+            $table->foreignId('facultad_id')->nullable()->constrained('facultades')->nullOnDelete();
             $table->foreignId('programa_id')->nullable()->constrained('programas')->onDelete('set null');
             $table->boolean('estado')->default(true);
             $table->foreignId('current_team_id')->nullable();

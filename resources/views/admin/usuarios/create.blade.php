@@ -236,7 +236,7 @@
                             </div>
 
                             <!-- Programa -->
-                            <div>
+                            <div id="programa_container">
                                 <div class="flex items-center justify-between mb-2">
                                     <label for="programa_id" class="block text-sm font-medium text-gray-900">
                                         Programa
@@ -268,6 +268,36 @@
                                 @error('programa_id')
                                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
+                            </div>
+
+                            <!-- Facultad (visible solo si el rol es decano) -->
+                            <div id="facultad_container" class="hidden">
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="facultad_id" class="block text-sm font-medium text-gray-900">
+                                        Facultad *
+                                    </label>
+                                    <span class="text-xs text-gray-500">Seleccione la facultad</span>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-900">
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m6 8h.01M6 18h.01M4 10h16M4 14h16M4 18h16">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <select id="facultad_id"
+                                            name="facultad_id"
+                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2
+                                                focus:ring-uts-green focus:border-uts-green text-gray-900 transition-all duration-200">
+                                        <option value="">Seleccione una facultad</option>
+                                        @foreach($facultades as $fac)
+                                            <option value="{{ $fac->id }}" {{ old('facultad_id') == $fac->id ? 'selected' : '' }}>
+                                                {{ $fac->nombre }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                         </div>
 
@@ -368,5 +398,27 @@
                 matchCheck.classList.add('text-green-600');
             }
         });
+
+        // Mostrar campo según el rol
+        const roleSelect = document.getElementById('role');
+        const programaContainer = document.getElementById('programa_container');
+        const facultadContainer = document.getElementById('facultad_container');
+
+        function actualizarCampos() {
+            const rol = roleSelect.value;
+
+            if (rol === 'decanatura') {
+                programaContainer.classList.add('hidden');
+                facultadContainer.classList.remove('hidden');
+            } else {
+                facultadContainer.classList.add('hidden');
+                programaContainer.classList.remove('hidden');
+            }
+        }
+
+        roleSelect.addEventListener('change', actualizarCampos);
+
+        // Ejecutar al cargar (por si viene con old() después de validar)
+        actualizarCampos();
     </script>
 </x-app-layout>
