@@ -62,66 +62,80 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
                                 <!-- Facultad -->
-                                <div>
-                                    <label for="facultad" class="block text-sm font-semibold text-gray-900 mb-2">
-                                        Facultad
-                                    </label>
-                                    <div class="relative">
-                                        <select name="facultad" id="facultad"
-                                            class="w-full text-gray-900 border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-uts-green focus:border-uts-green transition p-3 appearance-none">
-                                            <option value="">Todas las facultades</option>
-                                            @foreach ($facultades as $fac)
-                                                <option value="{{ $fac->id }}">{{ $fac->nombre }}</option>
-                                            @endforeach
-                                        </select>
-                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M19 9l-7 7-7-7" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
+                                <select name="facultad" id="facultad"
+                                    class="w-full text-gray-900 border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-uts-green focus:border-uts-green transition p-3 appearance-none"
+                                    @if(auth()->user()->role->value === 'decanatura' || auth()->user()->role->value === 'coordinacion') disabled @endif>
+                                    @foreach ($facultades as $fac)
+                                        <option value="{{ $fac->id }}"
+                                            @if(auth()->user()->facultad_id == $fac->id) selected @endif>
+                                            {{ $fac->nombre }}
+                                        </option>
+                                    @endforeach
+                                </select>
 
                                 <!-- Programa -->
-                                <div>
-                                    <label for="programa_interes" class="block text-sm font-semibold text-gray-900 mb-2">
-                                        Programa de interés
-                                    </label>
-                                    <div class="relative">
-                                        <select name="programa_interes" id="programa_interes"
-                                            class="w-full text-gray-900 border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-uts-green focus:border-uts-green transition p-3 appearance-none">
-                                            <option value="">Todos los programas</option>
-                                            @foreach ($carreras as $car)
-                                                <option value="{{ $car->id }}" data-facultad="{{ $car->facultad_id }}">
-                                                    {{ $car->nombre }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M19 9l-7 7-7-7" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
+                                <select name="programa_interes" id="programa_interes"
+                                    class="w-full text-gray-900 border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-uts-green focus:border-uts-green transition p-3 appearance-none"
+                                    @if(auth()->user()->role->value === 'coordinacion') disabled @endif>
+                                    <option value="">Todos los programas</option>
+                                    @foreach ($carreras as $car)
+                                        @if(auth()->user()->role->value === 'decanatura')
+                                            @if($car->facultad_id == auth()->user()->facultad_id)
+                                                <option value="{{ $car->id }}">{{ $car->nombre }}</option>
+                                            @endif
+                                        @elseif(auth()->user()->role->value === 'coordinacion')
+                                            @if($car->id == auth()->user()->programa_id)
+                                                <option value="{{ $car->id }}">{{ $car->nombre }}</option>
+                                            @endif
+                                        @else
+                                            <option value="{{ $car->id }}" data-facultad="{{ $car->facultad_id }}">{{ $car->nombre }}</option>
+                                        @endif
+                                    @endforeach
+                                </select>
 
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-900 mb-2">
+                                    Tipo de destinatario
+                                </label>
+
+                                <select name="tipo_destinatario" id="tipo_destinatario"
+                                    class="w-full text-gray-900 border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-uts-green focus:border-uts-green transition p-3"
+                                    required>
+
+                                    @if (auth()->user()->role->value === 'admin' || auth()->user()->role->value === 'decanatura' || auth()->user()->role->value === 'coordinacion')
+                                        <option value="prospectos">Prospectos</option>
+                                        <option value="estudiantes">Estudiantes</option>
+                                        <option value="egresados">Egresados</option>
+                                    @endif
+
+                                    @if (auth()->user()->role->value === 'cae')
+                                        <option value="estudiantes">Estudiantes con bajo desempeño</option>
+                                    @endif
+                                </select>
                             </div>
 
-                            <div class="mt-4 bg-white border border-blue-200 rounded-lg p-3 flex items-start gap-2">
-                                <svg class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                                <p class="text-sm text-gray-700">
-                                    Usa estos filtros para segmentar tu audiencia. Si no seleccionas ningún filtro,
-                                    el correo se enviará a todos los prospectos.
+                            <div id="alerta_destinatarios"
+                                class="bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-500 rounded-lg p-4">
+                                <p class="text-sm text-gray-900">
+                                    El correo se enviará a los <strong>prospectos</strong> que coincidan con los filtros seleccionados.
                                 </p>
                             </div>
+
+                            <script>
+                            const tipoDestinatario = document.getElementById('tipo_destinatario');
+                            const alerta = document.getElementById('alerta_destinatarios');
+
+                            tipoDestinatario.addEventListener('change', () => {
+                                const val = tipoDestinatario.value;
+
+                                if (val === 'prospectos')
+                                    alerta.innerHTML = "<p class='text-sm text-gray-900'>El correo se enviará a los <strong>prospectos</strong> filtrados.</p>";
+                                else if (val === 'estudiantes')
+                                    alerta.innerHTML = "<p class='text-sm text-gray-900'>El correo se enviará a los <strong>estudiantes</strong> filtrados.</p>";
+                                else if (val === 'egresados')
+                                    alerta.innerHTML = "<p class='text-sm text-gray-900'>El correo se enviará a los <strong>egresados</strong> filtrados.</p>";
+                            });
+                            </script>
                         </div>
                     </div>
 
@@ -192,14 +206,6 @@
 
                 <!-- Footer -->
                 <div class="bg-gray-50 px-8 py-5 border-t border-gray-200 flex items-center justify-between">
-                    <div class="flex items-center gap-2 text-sm text-gray-600">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                        <span>Envío seguro y encriptado</span>
-                    </div>
-
                     <div class="flex gap-3">
                         <a href="{{ url()->previous() }}"
                             class="inline-flex items-center bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-6 rounded-lg shadow border border-gray-300 transition duration-200">
@@ -242,6 +248,24 @@
         </div>
         -->
     </div>
+
+    @if(auth()->user()->role->value !== 'decanatura' && auth()->user()->role->value !== 'coordinacion')
+    <script>
+        const selectFacultad = document.getElementById('facultad');
+        const selectPrograma = document.getElementById('programa_interes');
+
+        selectFacultad.addEventListener('change', () => {
+            const facultadId = selectFacultad.value;
+
+            Array.from(selectPrograma.options).forEach(opt => {
+                opt.hidden = opt.value && opt.getAttribute('data-facultad') !== facultadId && facultadId !== "";
+            });
+
+            selectPrograma.value = "";
+        });
+    </script>
+    @endif
+
 
     <!-- Script para filtrar programas según facultad -->
     <script>
