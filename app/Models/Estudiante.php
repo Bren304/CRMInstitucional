@@ -29,10 +29,6 @@ class Estudiante extends Model
         'graduado' => 'boolean',
     ];
 
-    // ----------------------------------
-    // Relaciones
-    // ----------------------------------
-
     public function prospecto()
     {
         return $this->belongsTo(Prospecto::class);

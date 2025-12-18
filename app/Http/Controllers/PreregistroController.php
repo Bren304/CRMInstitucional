@@ -50,10 +50,8 @@ class PreregistroController extends Controller
         $validated['token_confirmacion'] = Str::random(60);
         $validated['confirmado'] = false;
 
-        // Crear el preregistro
         $preregistro = Preregistro::create($validated);
 
-        // Guardar relación muchos-a-muchos
         $preregistro->carreras()->sync($carreras);
 
         // Enviar correo de confirmación
@@ -111,7 +109,6 @@ class PreregistroController extends Controller
     {
         $preregistro = Preregistro::findOrFail($id);
 
-        // Limpiar tabla pivote antes de borrar
         $preregistro->carreras()->detach();
 
         $preregistro->delete();

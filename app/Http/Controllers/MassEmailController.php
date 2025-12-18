@@ -9,6 +9,7 @@ use App\Models\Carrera;
 use App\Models\MassEmail;
 use App\Models\ProspectoHistorial;
 use App\Mail\MassEmailNotification;
+use App\Services\ImportarEstudiantesService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -16,9 +17,10 @@ use Illuminate\Support\Collection;
 
 class MassEmailController extends Controller
 {
-    public function index()
+    public function index(ImportarEstudiantesService $servicio)
     {
         $emails = MassEmail::latest()->get();
+        $servicio->importar();
 
         // Filtros
         $facultades = Facultad::select('id', 'nombre')->orderBy('nombre')->get();
@@ -66,7 +68,8 @@ class MassEmailController extends Controller
         $query = null;
 
         if ($tipo === 'prospectos') {
-            $query = Prospecto::query()->whereNotNull('email');
+            $query = Prospecto::query()->whereNotNull('email')
+            ->where('estado_seguimiento', 'Nuevo');
 
             // Filtros por selección en formulario
             if ($request->filled('facultad')) {
@@ -96,25 +99,25 @@ class MassEmailController extends Controller
         }
 
         if ($tipo === 'estudiantes') {
-            // Los estudiantes usan campo 'email' en tu modelo Estudiante
-            $query = Estudiante::query()->whereNotNull('email');
+            $query = Estudiante::query()->whereNotNull('email')
+            ->where('graduado', 0);
 
             // CAE: estudiantes en alerta/peligro -> promedio_semestre <= 3.5
             if ($user->role->value === 'cae') {
                 $query->where('promedio_semestre', '<=', 3.5);
             }
 
-            // Decanatura: limitar a su facultad (si aplica)
+            // Decanatura: limitar a su facultad
             if ($user->role->value === 'decanatura' && $userFacultadId) {
                 $query->where('facultad_id', $userFacultadId);
             }
 
-            // Coordinación: limitar a su carrera/programa (si aplica)
+            // Coordinación: limitar a su carrera/programa
             if ($user->role->value === 'coordinacion' && $userProgramaId) {
                 $query->where('carrera_id', $userProgramaId);
             }
 
-            // Filtros opcionales desde formulario (admin y otros roles podrán usar)
+            // Filtros opcionales desde formulario
             if ($request->filled('facultad')) {
                 $query->where('facultad_id', $request->facultad);
             }
@@ -125,7 +128,6 @@ class MassEmailController extends Controller
         }
 
         if ($tipo === 'egresados') {
-            // Egresados son estudiantes con 'graduado' = true
             $query = Estudiante::query()->whereNotNull('email')->where('graduado', true);
 
             // Decanatura: limitar a su facultad (si aplica)
@@ -153,9 +155,7 @@ class MassEmailController extends Controller
             return back()->with('error', 'Tipo de destinatario inválido o configuración incompleta.');
         }
 
-        // Obtener correos (recolectar el campo 'email' que usan prospectos y estudiantes)
-        // Para prospectos y egresados/estudiantes el campo es 'email'.
-        // Usamos chunking/collect por si son muchos registros (pero aquí simple get() está bien).
+        // Recolección de correos de destino.
         $lista = $query->get();
 
         $correos = $lista->pluck('email')->filter()->unique()->values()->all();
@@ -185,7 +185,7 @@ class MassEmailController extends Controller
 
             $registro->update(['estado' => 'enviado']);
 
-            // Registrar en historial: Solo para prospectos (según tu estructura)
+            // Registrar en historial
             if ($tipo === 'prospectos') {
                 foreach ($lista as $prospecto) {
                     ProspectoHistorial::create([

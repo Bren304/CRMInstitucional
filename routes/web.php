@@ -77,7 +77,6 @@ Route::middleware(['auth', 'role:admin,decanatura,coordinacion,cae'])
 
 Route::get('/confirmar/{token}', [AdminPreregistroController::class, 'confirmarCorreo'])->name('confirmar.correo');
 
-Route::resource('facultades', FacultadController::class);
 Route::resource('carreras', CarreraController::class);
 
 

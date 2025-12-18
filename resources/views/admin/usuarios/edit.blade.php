@@ -310,53 +310,46 @@
                             </div>
                         </div>
 
-                        <!-- Estado (si existe en el modelo) -->
-                        @if(isset($user->active) || isset($user->status))
+                        @if(isset($user->estado))
                         <div class="mb-8 pt-6 border-t border-gray-200">
-                            <div class="flex items-center justify-between mb-2">
-                                <label class="block text-sm font-medium text-gray-900">
-                                    Estado del Usuario
-                                </label>
-                            </div>
-                            <div class="flex items-center space-x-6">
-                                <div class="flex items-center">
-                                    <input type="radio" 
-                                           id="active_yes" 
-                                           name="active" 
-                                           value="1"
-                                           class="h-4 w-4 text-uts-green focus:ring-uts-green border-gray-300"
-                                           {{ old('active', $user->active) ? 'checked' : '' }}>
-                                    <label for="active_yes" class="ml-2 text-sm font-medium text-gray-900">
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                            </svg>
-                                            Activo
-                                        </span>
-                                    </label>
+                            <label for="estado" class="block mb-2 text-sm font-medium text-gray-900">
+                                Estado del Usuario
+                            </label>
+
+                            <!-- Contenedor relativo -->
+                            <div class="relative">
+                                <!-- Ícono -->
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="m4.5 12.75 6 6 9-13.5"></path>
+                                    </svg>
                                 </div>
-                                <div class="flex items-center">
-                                    <input type="radio" 
-                                           id="active_no" 
-                                           name="active" 
-                                           value="0"
-                                           class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300"
-                                           {{ !old('active', $user->active) ? 'checked' : '' }}>
-                                    <label for="active_no" class="ml-2 text-sm font-medium text-gray-900">
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                            </svg>
-                                            Inactivo
-                                        </span>
-                                    </label>
-                                </div>
+
+                                <!-- Select -->
+                                <select
+                                    name="estado"
+                                    id="estado"
+                                    class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg
+                                        focus:ring-2 focus:ring-uts-green focus:border-uts-green
+                                        text-gray-900 transition-all duration-200"
+                                >
+                                    <option value="1" {{ old('estado', $user->estado) == 1 ? 'selected' : '' }}>
+                                        Activo
+                                    </option>
+                                    <option value="0" {{ old('estado', $user->estado) == 0 ? 'selected' : '' }}>
+                                        Inactivo
+                                    </option>
+                                </select>
                             </div>
-                            @error('active')
+
+                            @error('estado')
                                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
                         @endif
+
 
                         <!-- Botones -->
                         <div class="pt-6 border-t border-gray-200 mt-8">

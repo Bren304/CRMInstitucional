@@ -79,6 +79,7 @@ class UsuariosController extends Controller
             'role'        => $request->role,
             'programa_id' => $request->programa_id,
             'facultad_id' => $request->facultad_id,
+            'estado' => $request->estado,
         ]);
 
         if ($request->filled('password')) {
