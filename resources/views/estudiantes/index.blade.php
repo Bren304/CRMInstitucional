@@ -111,92 +111,91 @@
             <!-- Table Container -->
             <div class="bg-white rounded-xl shadow-lg overflow-hidden">
                 <div class="px-6 py-4 border-b border-gray-200">
-                    <h2 class="text-xl font-semibold text-gray-900">Listado de Estudiantes</h2>
-                    <p class="text-sm text-gray-600 mt-1">Mostrando {{ count($estudiantes) }} estudiantes registrados</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900">Listado de Estudiantes</h2>
+                            <p class="text-sm text-gray-600 mt-1">Filtre, ordene y busque estudiantes registrados</p>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="overflow-x-auto">
-                    <table id="tablaEstudiantes" class="min-w-full divide-y divide-gray-200">
-                        <thead>
-                            <tr class="bg-gray-50">
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Código</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Nombre</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">DNI</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Email</th>
-                                @if(in_array(auth()->user()->role->value, ['admin','cae']))
-                                    <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Facultad</th>
-                                @endif
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Carrera</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Semestre</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Promedio</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Estado</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            @foreach ($estudiantes as $est)
-                                <tr class="hover:bg-gray-50 transition-colors duration-150">
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">{{ $est->matricula }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="flex items-center">
-                                            <div class="flex-shrink-0 h-10 w-10 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                                                {{ substr($est->nombre_completo, 0, 1) }}
-                                            </div>
-                                            <div class="ml-4">
+                <div class="p-6">
+                    <!-- DataTable Container -->
+                    <div class="overflow-x-auto text-gray-900">
+                        <table id="estudiantesTable" class="w-full table-auto border-collapse">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Código</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Nombre</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">DNI</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Email</th>
+                                    @if(in_array(auth()->user()->role->value, ['admin','cae']))
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Facultad</th>
+                                    @endif
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Carrera</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Semestre</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Promedio</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Estado</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                @foreach ($estudiantes as $est)
+                                    <tr class="hover:bg-gray-50 transition-colors duration-150">
+                                        <td class="px-4 py-3 text-sm font-semibold text-gray-900 whitespace-nowrap">{{ $est->matricula }}</td>
+                                        <td class="px-4 py-3 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-8 w-8 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm mr-3">
+                                                    {{ substr($est->nombre_completo, 0, 1) }}
+                                                </div>
                                                 <div class="text-sm font-semibold text-gray-900">{{ $est->nombre_completo }}</div>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $est->dni }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $est->email }}</td>
-                                    @if(in_array(auth()->user()->role->value, ['admin','cae']))
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $est->facultad->nombre ?? '—' }}</td>
-                                    @endif
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $est->carrera->nombre ?? '—' }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $est->semestre_actual ?? '—' }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">
-                                        <div class="flex items-center">
-                                            {{ $est->promedio_semestre }}
-                                            @if($est->promedio_semestre > 3.5)
-                                                <svg class="ml-2 w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            @elseif($est->promedio_semestre > 3.0)
-                                                <svg class="ml-2 w-4 h-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                                </svg>
-                                            @else
-                                                <svg class="ml-2 w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.342 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-                                                </svg>
-                                            @endif
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
-                                            {{ $est->estado == 'Activo' ? 'bg-green-100 text-green-900' : 
-                                               ($est->estado == 'Inactivo' ? 'bg-gray-100 text-gray-900' : 
-                                               ($est->estado == 'Retirado' ? 'bg-red-100 text-red-900' : 
-                                               'bg-blue-100 text-blue-900')) }}">
-                                            {{ $est->estado }}
-                                        </span>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                        <div class="flex space-x-3">
+                                        </td>
+                                        <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap">{{ $est->dni }}</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap">{{ $est->email }}</td>
+                                        @if(in_array(auth()->user()->role->value, ['admin','cae']))
+                                            <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap">{{ $est->facultad->nombre ?? '—' }}</td>
+                                        @endif
+                                        <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap">{{ $est->carrera->nombre ?? '—' }}</td>
+                                        <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap">{{ $est->semestre_actual ?? '—' }}</td>
+                                        <td class="px-4 py-3 text-sm font-bold text-gray-900 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                {{ $est->promedio_semestre }}
+                                                @if($est->promedio_semestre > 3.5)
+                                                    <svg class="ml-1 w-3 h-3 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                                    </svg>
+                                                @elseif($est->promedio_semestre > 3.0)
+                                                    <svg class="ml-1 w-3 h-3 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                    </svg>
+                                                @else
+                                                    <svg class="ml-1 w-3 h-3 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.998-.833-2.732 0L4.342 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                                    </svg>
+                                                @endif
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 whitespace-nowrap">
+                                            <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                                {{ $est->estado == 'Activo' ? 'bg-green-100 text-green-900' : 
+                                                   ($est->estado == 'Inactivo' ? 'bg-gray-100 text-gray-900' : 
+                                                   ($est->estado == 'Retirado' ? 'bg-red-100 text-red-900' : 
+                                                   'bg-blue-100 text-blue-900')) }}">
+                                                {{ $est->estado }}
+                                            </span>
+                                        </td>
+                                        <td class="px-4 py-3 whitespace-nowrap text-sm font-medium">
                                             <a href="{{ route('info.estudiantes.show', $est->id) }}" 
-                                               class="inline-flex items-center text-uts-green hover:text-green-800 transition-colors duration-200 font-semibold group">
-                                                <svg class="w-4 h-4 mr-1 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                                </svg>
+                                               class="inline-flex items-center px-3 py-1.5 text-xs bg-uts-green/10 text-uts-green hover:bg-uts-green/20 rounded-lg transition-colors duration-200 font-medium">
                                                 Ver
                                             </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
                 
                 <!-- Footer -->
@@ -217,94 +216,94 @@
     </div>
 
     <!-- DataTables CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.bootstrap5.min.css">
 
     <!-- jQuery + DataTables JS -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.1/js/responsive.bootstrap5.min.js"></script>
 
     <script>
         $(document).ready(function() {
-            $('#tablaEstudiantes').DataTable({
+            // Inicializar DataTable con opciones básicas
+            $('#estudiantesTable').DataTable({
+                responsive: true,
+                paging: true,
+                pageLength: 10,
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Todos"]],
                 language: {
-                    "search": "Buscar estudiante:",
-                    "lengthMenu": "Mostrar _MENU_ estudiantes por página",
+                    "decimal": "",
+                    "emptyTable": "No hay datos disponibles",
                     "info": "Mostrando _START_ a _END_ de _TOTAL_ estudiantes",
                     "infoEmpty": "Mostrando 0 a 0 de 0 estudiantes",
                     "infoFiltered": "(filtrado de _MAX_ estudiantes totales)",
+                    "infoPostFix": "",
+                    "thousands": ",",
+                    "lengthMenu": "Mostrar _MENU_ estudiantes",
+                    "loadingRecords": "Cargando...",
+                    "processing": "Procesando...",
+                    "search": "Buscar:",
                     "zeroRecords": "No se encontraron estudiantes coincidentes",
                     "paginate": {
+                        "first": "Primero",
+                        "last": "Último",
                         "next": "Siguiente",
                         "previous": "Anterior"
+                    },
+                    "aria": {
+                        "sortAscending": ": activar para ordenar ascendente",
+                        "sortDescending": ": activar para ordenar descendente"
                     }
                 },
-                pageLength: 10,
                 order: [[0, 'asc']],
                 columnDefs: [
-                    { orderable: false, targets: {{ in_array(auth()->user()->role->value, ['admin','cae']) ? 8 : 7 }} } // Columna de acciones no ordenable
+                    { orderable: false, targets: -1 } // Última columna (Acciones) no ordenable
                 ],
-                // Configuración para asegurar texto negro
-                initComplete: function() {
-                    $('.dataTables_length select').addClass('text-gray-900');
-                    $('.dataTables_filter input').addClass('text-gray-900');
-                    $('.dataTables_info').addClass('text-gray-900');
-                    $('.dataTables_paginate a').addClass('text-gray-900 hover:text-gray-700');
-                }
+                dom: '<"flex flex-col md:flex-row md:items-center justify-between mb-4"<"mb-2 md:mb-0"l><"mb-2 md:mb-0"f>>rt<"flex flex-col md:flex-row justify-between items-center mt-4"<"mb-2 md:mb-0"i><"mb-2 md:mb-0"p>>'
             });
             
-            // Estilo adicional para asegurar texto negro
-            $('.dataTables_wrapper').css('color', '#111827');
-            $('.dataTables_wrapper input, .dataTables_wrapper select').css('color', '#111827');
+            // Aplicar estilos personalizados a los elementos de DataTables
+            $('.dataTables_length select').addClass('border-gray-300 rounded-md shadow-sm focus:border-uts-green focus:ring focus:ring-uts-green focus:ring-opacity-50 text-gray-900');
+            $('.dataTables_filter input').addClass('border-gray-300 rounded-md shadow-sm focus:border-uts-green focus:ring focus:ring-uts-green focus:ring-opacity-50 text-gray-900');
+            
+            // Estilo para los botones de paginación
+            $('.paginate_button').addClass('px-3 py-1 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 hover:text-gray-900');
+            $('.paginate_button.current').addClass('bg-uts-green border-uts-green text-white hover:bg-uts-green hover:text-white');
         });
     </script>
 
-    <!-- Estilos adicionales para asegurar texto negro en DataTables -->
+    <!-- Estilos adicionales -->
     <style>
-        /* Sobrescribir estilos de DataTables para texto negro */
-        #tablaEstudiantes.dataTable {
-            color: #111827 !important; /* gray-900 */
+        /* Asegurar que la tabla tenga buen espaciado */
+        #estudiantesTable {
+            width: 100% !important;
         }
         
-        .dataTables_wrapper .dataTables_length,
-        .dataTables_wrapper .dataTables_filter,
-        .dataTables_wrapper .dataTables_info,
-        .dataTables_wrapper .dataTables_processing,
-        .dataTables_wrapper .dataTables_paginate {
-            color: #111827 !important;
+        /* Estilos para la tabla responsiva */
+        .dataTables_wrapper .dataTables_filter {
+            float: right;
         }
         
-        .dataTables_wrapper input[type="search"],
-        .dataTables_wrapper select {
-            color: #111827 !important;
-            border-color: #d1d5db !important;
+        .dataTables_wrapper .dataTables_length {
+            float: left;
         }
         
-        .dataTables_wrapper input[type="search"]:focus {
-            border-color: #00a86b !important; /* uts-green */
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.1);
-        }
-        
-        /* Asegurar que los textos dentro de la tabla sean negros */
-        #tablaEstudiantes tbody td {
-            color: #111827 !important;
-        }
-        
-        /* Estilos para paginación */
-        .dataTables_wrapper .dataTables_paginate .paginate_button {
-            color: #111827 !important;
-            border: 1px solid #d1d5db !important;
-        }
-        
-        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background-color: #00a86b !important; /* uts-green */
-            color: white !important;
-            border-color: #00a86b !important;
-        }
-        
-        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-            background-color: #f3f4f6 !important;
-            color: #111827 !important;
+        /* Ajustes para pantallas pequeñas */
+        @media screen and (max-width: 768px) {
+            .dataTables_wrapper .dataTables_length,
+            .dataTables_wrapper .dataTables_filter {
+                float: none;
+                text-align: left;
+                margin-bottom: 1rem;
+            }
+            
+            .dataTables_wrapper .dataTables_filter input {
+                width: 100%;
+                margin-top: 0.5rem;
+            }
         }
     </style>
 </x-app-layout>
