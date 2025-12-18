@@ -77,7 +77,7 @@
 
         <!-- Contenido -->
         <div class="content">
-            <h2>Notificación Importante</h2>
+            <h2>Información Importante</h2>
             <p>{!! nl2br(e($cuerpo)) !!}</p>
 
             <!-- Dos imágenes -->

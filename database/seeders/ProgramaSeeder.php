@@ -16,7 +16,7 @@ class ProgramaSeeder extends Seeder
         'descripcion' => 'Programa dedicado a la formación en actividades físicas, deportivas y recreativas.']);
 
         //2
-        Programa::create(['nombre' => 'Programa de Contadoría Pública',
+        Programa::create(['nombre' => 'Programa de Contaduría Pública',
         'descripcion' => 'Programa enfocado en la formación de profesionales en contabilidad, auditoría y finanzas.']);
 
         // 3
