@@ -92,11 +92,14 @@ class UsuariosController extends Controller
             ->with('success', 'Usuario actualizado');
     }
 
-    public function destroy(User $user)
+    public function destroy($id)
     {
-        $user->delete();
-        return redirect()
-            ->route('admin.usuarios.index')
-            ->with('success', 'Usuario eliminado');
+        $user = User::findOrFail($id);
+
+        $user->update([
+            'estado' => 0,
+        ]);
+
+        return redirect()->back()->with('success', 'Usuario desactivado correctamente');
     }
 }
