@@ -90,6 +90,9 @@ class DashboardController extends Controller
                     'estudiantesEnPeligro',
                     'estudiantesEnAlerta',
                 ));
+
+            case 'invitado':
+                return view("$rol.dashboard");
         }
     }
 }
