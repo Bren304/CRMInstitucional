@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
-        <div class="container mx-auto px-4 py-8">
+        <div class="container mx-auto px-4 mt-20 py-8">
             <!-- Breadcrumb -->
             <nav class="flex mb-6" aria-label="Breadcrumb">
                 <ol class="inline-flex items-center space-x-1 md:space-x-3">
@@ -191,8 +191,6 @@
                                             class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-uts-green focus:border-uts-green transition-all duration-200 text-gray-900 appearance-none bg-white">
                                         <option value="Pregrado" {{ old('nivel', $carrera->nivel) == 'Pregrado' ? 'selected' : '' }}>Pregrado</option>
                                         <option value="Tecnológico" {{ old('nivel', $carrera->nivel) == 'Tecnológico' ? 'selected' : '' }}>Tecnológico</option>
-                                        <option value="Posgrado" {{ old('nivel', $carrera->nivel) == 'Posgrado' ? 'selected' : '' }}>Posgrado</option>
-                                        <option value="Técnico" {{ old('nivel', $carrera->nivel) == 'Técnico' ? 'selected' : '' }}>Técnico</option>
                                     </select>
                                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                                         <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -291,102 +289,79 @@
                             </div>
                         </div>
 
-                        <!-- Tercera Fila: Valores económicos -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                            <!-- Valor Semestre -->
-                            <div>
+                        <!-- Tercera Fila: Facultad y programa -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="mb-8">
                                 <div class="flex items-center justify-between mb-2">
-                                    <label for="valor_semestre" class="block text-sm font-medium text-gray-900">
-                                        Valor Semestre *
+                                    <label for="facultad_id" class="block text-sm font-medium text-gray-900">
+                                        Facultad *
                                     </label>
-                                    <span class="text-xs text-gray-500">En COP</span>
+                                    <span class="text-xs text-gray-500">Requerido</span>
                                 </div>
                                 <div class="relative">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <span class="text-gray-500">$</span>
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                        </svg>
                                     </div>
-                                    <input type="number" 
-                                           id="valor_semestre" 
-                                           name="valor_semestre" 
-                                           required
-                                           min="0"
-                                           step="1000"
-                                           class="pl-8 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-uts-green focus:border-uts-green transition-all duration-200 text-gray-900"
-                                           value="{{ old('valor_semestre', $carrera->valor_semestre) }}">
+                                    <select id="facultad_id" 
+                                            name="facultad_id" 
+                                            required
+                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-uts-green focus:border-uts-green transition-all duration-200 text-gray-900 appearance-none bg-white">
+                                        <option value="" disabled>Seleccione una facultad</option>
+                                        @foreach($facultades as $facultad)
+                                            <option value="{{ $facultad->id }}" 
+                                                    {{ old('facultad_id', $carrera->facultad_id) == $facultad->id ? 'selected' : '' }}>
+                                                {{ $facultad->nombre }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                        <span class="text-gray-500 text-sm">COP</span>
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
                                     </div>
                                 </div>
-                                @error('valor_semestre')
+                                @error('facultad_id')
                                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
 
-                            <!-- Valor Matrícula -->
-                            <div>
+                            <div class="mb-8">
                                 <div class="flex items-center justify-between mb-2">
-                                    <label for="valor_matricula" class="block text-sm font-medium text-gray-900">
-                                        Valor Matrícula *
+                                    <label for="programa_id" class="block text-sm font-medium text-gray-900">
+                                        Programa *
                                     </label>
-                                    <span class="text-xs text-gray-500">En COP</span>
+                                    <span class="text-xs text-gray-500">Requerido</span>
                                 </div>
                                 <div class="relative">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <span class="text-gray-500">$</span>
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                        </svg>
                                     </div>
-                                    <input type="number" 
-                                           id="valor_matricula" 
-                                           name="valor_matricula" 
-                                           required
-                                           min="0"
-                                           step="1000"
-                                           class="pl-8 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-uts-green focus:border-uts-green transition-all duration-200 text-gray-900"
-                                           value="{{ old('valor_matricula', $carrera->valor_matricula) }}">
+                                    <select id="programa_id" 
+                                            name="programa_id" 
+                                            required
+                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-uts-green focus:border-uts-green transition-all duration-200 text-gray-900 appearance-none bg-white">
+                                        <option value="" disabled>Seleccione un programa</option>
+                                        @foreach($programas as $programa)
+                                            <option value="{{ $programa->id }}" 
+                                                    {{ old('programa_id', $carrera->programa_id) == $programa->id ? 'selected' : '' }}>
+                                                {{ $programa->nombre }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                        <span class="text-gray-500 text-sm">COP</span>
+                                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
                                     </div>
                                 </div>
-                                @error('valor_matricula')
+                                @error('facultad_id')
                                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
-                        </div>
-
-                        <!-- Cuarta Fila: Facultad -->
-                        <div class="mb-8">
-                            <div class="flex items-center justify-between mb-2">
-                                <label for="facultad_id" class="block text-sm font-medium text-gray-900">
-                                    Facultad *
-                                </label>
-                                <span class="text-xs text-gray-500">Requerido</span>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                    </svg>
-                                </div>
-                                <select id="facultad_id" 
-                                        name="facultad_id" 
-                                        required
-                                        class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-uts-green focus:border-uts-green transition-all duration-200 text-gray-900 appearance-none bg-white">
-                                    <option value="" disabled>Seleccione una facultad</option>
-                                    @foreach($facultades as $facultad)
-                                        <option value="{{ $facultad->id }}" 
-                                                {{ old('facultad_id', $carrera->facultad_id) == $facultad->id ? 'selected' : '' }}>
-                                            {{ $facultad->nombre }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                            @error('facultad_id')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
                         </div>
 
                         <!-- Estado (si existe) -->
@@ -402,9 +377,9 @@
                                     <input type="radio" 
                                            id="estado_activo" 
                                            name="estado" 
-                                           value="Activo"
+                                           value="1"
                                            class="h-4 w-4 text-uts-green focus:ring-uts-green border-gray-300"
-                                           {{ old('estado', $carrera->estado) == 'Activo' ? 'checked' : '' }}>
+                                           {{ old('estado', $carrera->estado) == '1' ? 'checked' : '' }}>
                                     <label for="estado_activo" class="ml-2 text-sm font-medium text-gray-900">
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                                             <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -418,9 +393,9 @@
                                     <input type="radio" 
                                            id="estado_inactivo" 
                                            name="estado" 
-                                           value="Inactivo"
+                                           value="0"
                                            class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300"
-                                           {{ old('estado', $carrera->estado) == 'Inactivo' ? 'checked' : '' }}>
+                                           {{ old('estado', $carrera->estado) == '0' ? 'checked' : '' }}>
                                     <label for="estado_inactivo" class="ml-2 text-sm font-medium text-gray-900">
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
                                             <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -441,7 +416,7 @@
                         <div class="pt-6 border-t border-gray-200">
                             <div class="flex flex-col sm:flex-row gap-4">
                                 <button type="submit"
-                                        class="flex-1 inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-uts-green to-green-600 text-white font-medium rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-uts-green">
+                                        class="flex-1 inline-flex items-center justify-center px-6 py-3 bg-uts-green text-white font-medium rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-uts-green">
                                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                                     </svg>

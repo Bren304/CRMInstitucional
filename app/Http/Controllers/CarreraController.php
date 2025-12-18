@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Carrera;
 use App\Models\Facultad;
+use App\Models\Programa;
 use Illuminate\Http\Request;
 
 class CarreraController extends Controller
@@ -16,8 +17,9 @@ class CarreraController extends Controller
 
     public function create()
     {
-        $facultades = Facultad::all();    
-        return view('carreras.create', compact('facultades'));
+        $facultades = Facultad::all();
+        $programas = Programa::all();
+        return view('carreras.create', compact('facultades', 'programas'));
     }
 
     public function store(Request $request)
@@ -30,9 +32,8 @@ class CarreraController extends Controller
             'modalidad' => 'required|string',
             'duracion' => 'required|integer|min:1',
             'creditos' => 'required|integer|min:1',
-            'valor_semestre' => 'required|numeric|min:0',
-            'valor_matricula' => 'required|numeric|min:0',
             'facultad_id' => 'required|exists:facultades,id',
+            'programa_id' => 'required|exists:programas,id',
         ]);
 
         Carrera::create($validated);
@@ -51,8 +52,9 @@ class CarreraController extends Controller
     {
         $carrera = Carrera::findOrFail($id);
         $facultades = Facultad::all();
+        $programas = Programa::all();
 
-        return view('carreras.edit', compact('carrera', 'facultades'));
+        return view('carreras.edit', compact('carrera', 'facultades', 'programas'));
     }
 
     public function update(Request $request, $id)
@@ -70,6 +72,8 @@ class CarreraController extends Controller
             'valor_semestre' => 'sometimes|required|numeric|min:0',
             'valor_matricula' => 'sometimes|required|numeric|min:0',
             'facultad_id' => 'sometimes|required|exists:facultades,id',
+            'programa_id' => 'sometimes|required|exists:programas,id',
+            'estado' => 'sometimes|required|integer',
         ]);
 
         $carrera->update($validated);
